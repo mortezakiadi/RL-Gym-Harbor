@@ -1,0 +1,25 @@
+# Pre-pulls the three sandbox images onto every new gVisor node, once.
+# Without it, a fresh node that receives 40 trial pods at once makes 120 pulls,
+# kubelet refuses most with "pull QPS exceeded", and trials sit in
+# ErrImagePull back-off for minutes (seen in this lab at the start of Stage 3).
+# Each init container pulls one image and exits at once; the pause container
+# then keeps the pod alive so the DaemonSet stays satisfied.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: sandbox-prepull, namespace: rl-lab}
+spec:
+  selector: {matchLabels: {app: sandbox-prepull}}
+  template:
+    metadata: {labels: {app: sandbox-prepull}}
+    spec:
+      nodeSelector: {gvisor: "installed"}
+      tolerations:
+        - {key: sandbox, operator: Equal, value: gvisor, effect: NoSchedule}
+      initContainers:
+        - {name: gym, image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/gym:v1, command: ["true"]}
+        - {name: agent, image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/agent:v2, command: ["true"]}
+        - {name: runner, image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/runner:v1, command: ["true"]}
+      containers:
+        - name: pause
+          image: public.ecr.aws/eks-distro/kubernetes/pause:3.10
+          resources: {requests: {cpu: 5m, memory: 8Mi}}

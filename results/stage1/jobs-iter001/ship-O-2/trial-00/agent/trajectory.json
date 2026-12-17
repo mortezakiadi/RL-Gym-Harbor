@@ -1,0 +1,10 @@
+[
+  {
+    "step": 0,
+    "observation": "start",
+    "tool": "done",
+    "result": {
+      "note": "agent stopped"
+    }
+  }
+]

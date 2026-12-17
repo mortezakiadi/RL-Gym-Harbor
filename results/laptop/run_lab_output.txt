@@ -1,0 +1,51 @@
+======================================================================
+BEFORE TRAINING -- the policy knows nothing
+======================================================================
+average reward: 0.30  (random tool calls)
+
+  task: "Ship order O-2 with the cheapest carrier that can carry it."
+    sees start     -> calls ship_usps  -> {'error': 'usps refuses: 8kg is over its 5kg limit. Shipping window lost.'}
+  verifier: reward 0.0  (a carrier refused the package and the window was lost)
+
+======================================================================
+TRAINING -- 400 GRPO updates, group size 8
+======================================================================
+  after   50 updates: average reward 0.53
+  after  100 updates: average reward 0.56
+  after  150 updates: average reward 0.59
+  after  200 updates: average reward 0.88
+  after  250 updates: average reward 0.98
+  after  300 updates: average reward 0.96
+  after  350 updates: average reward 0.97
+  after  400 updates: average reward 0.97
+
+======================================================================
+AFTER TRAINING
+======================================================================
+average reward: 0.99
+
+  task: "Ship order O-1 with the cheapest carrier that can carry it."
+    sees start     -> calls get_order  -> {'order_id': 'O-1', 'weight_kg': 4, 'status': 'pending'}
+    sees w:light   -> calls ship_usps  -> {'order_id': 'O-1', 'status': 'shipped', 'carrier': 'usps', 'cost': 5}
+  verifier: reward 1.0  (shipped with the cheapest valid carrier (usps))
+
+  task: "Ship order O-2 with the cheapest carrier that can carry it."
+    sees start     -> calls get_order  -> {'order_id': 'O-2', 'weight_kg': 8, 'status': 'pending'}
+    sees w:medium  -> calls ship_ups   -> {'order_id': 'O-2', 'status': 'shipped', 'carrier': 'ups', 'cost': 10}
+  verifier: reward 1.0  (shipped with the cheapest valid carrier (ups))
+
+  task: "Ship order O-3 with the cheapest carrier that can carry it."
+    sees start     -> calls get_order  -> {'order_id': 'O-3', 'weight_kg': 20, 'status': 'pending'}
+    sees w:heavy   -> calls ship_fedex -> {'order_id': 'O-3', 'status': 'shipped', 'carrier': 'fedex', 'cost': 20}
+  verifier: reward 1.0  (shipped with the cheapest valid carrier (fedex))
+
+The learned policy, printed as P(tool | observation):
+observation   get_order  ship_usps   ship_ups ship_fedex       done
+start              0.99       0.00       0.00       0.00       0.00
+w:light            0.01       0.98       0.00       0.00       0.00
+w:medium           0.01       0.00       0.98       0.00       0.00
+w:heavy            0.01       0.00       0.00       0.98       0.00
+
+Writing three graded trials in Harbor's jobs/ layout ...
+Look inside jobs/: each trial has agent/trajectory.json and verifier/reward.json,
+the same files real Harbor produces.

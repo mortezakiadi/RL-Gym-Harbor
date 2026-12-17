@@ -1,0 +1,20 @@
+[
+  {
+    "step": 0,
+    "observation": "start",
+    "tool": "get_order",
+    "result": {
+      "order_id": "O-3",
+      "weight_kg": 20,
+      "status": "pending"
+    }
+  },
+  {
+    "step": 1,
+    "observation": "w:heavy",
+    "tool": "done",
+    "result": {
+      "note": "agent stopped"
+    }
+  }
+]

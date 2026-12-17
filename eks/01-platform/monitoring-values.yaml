@@ -1,0 +1,22 @@
+# kube-prometheus-stack values for the lab: small, single replica, no persistence.
+alertmanager:
+  enabled: false
+prometheus:
+  prometheusSpec:
+    nodeSelector: {pool: sandbox}
+    retention: 2d
+    scrapeInterval: 15s
+    podMonitorSelectorNilUsesHelmValues: false      # pick up PodMonitors from every namespace
+    serviceMonitorSelectorNilUsesHelmValues: false
+    resources: {requests: {cpu: 200m, memory: 512Mi}}
+grafana:
+  nodeSelector: {pool: sandbox}
+  adminPassword: rl-lab-local-only          # reached only through kubectl port-forward
+  sidecar:
+    dashboards:
+      enabled: true
+      searchNamespace: ALL                  # dashboards ship as ConfigMaps with label grafana_dashboard=1
+prometheusOperator:
+  nodeSelector: {pool: sandbox}
+kube-state-metrics:
+  nodeSelector: {pool: sandbox}

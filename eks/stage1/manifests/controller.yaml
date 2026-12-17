@@ -1,0 +1,54 @@
+# Stage 1: the GRPO controller. It is the orchestrator AND the trainer:
+# it creates the trial Jobs, reads their results from S3, and updates the policy.
+#
+# It runs as a Job (not a Deployment) because a training run has an end:
+# 400 GRPO updates, then it writes the final policy and exits.
+#
+# RBAC: the controller's service account may create and read Jobs in rl-lab,
+# and nothing else in the cluster.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: trial-launcher, namespace: rl-lab}
+rules:
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["create", "get", "list", "watch", "delete"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: grpo-trainer-launches-trials, namespace: rl-lab}
+subjects:
+  - {kind: ServiceAccount, name: grpo-trainer, namespace: rl-lab}
+roleRef: {kind: Role, name: trial-launcher, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: grpo-controller
+  namespace: rl-lab
+  labels: {app: grpo-controller, stage: "1"}
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {app: grpo-controller, stage: "1"}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: grpo-trainer       # IRSA: read rollouts, write policies
+      nodeSelector: {pool: sandbox}
+      containers:
+        - name: controller
+          image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/mini-gym:v1
+          command: ["python", "/app/grpo_controller.py"]
+          env:
+            - {name: BUCKET, value: rl-gym-harbor-lab-ceb31d4c}
+            - {name: RUN_ID, value: stage1-run}
+            - {name: IMAGE, value: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/mini-gym:v1}
+            - {name: ITERATIONS, value: "400"}
+            - {name: GROUP_SIZE, value: "8"}
+            - {name: LR, value: "0.4"}
+          resources:
+            requests: {cpu: "500m", memory: "512Mi"}

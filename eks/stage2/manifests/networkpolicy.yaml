@@ -1,0 +1,29 @@
+# Isolation, network side (milestone 4 of the EKS guide).
+# A trial pod may talk to exactly three things:
+#   - the cluster DNS
+#   - the vLLM Service on port 8000 (the model)
+#   - AWS APIs over HTTPS outside the VPC (SQS, S3, STS for its IRSA identity)
+# Everything else is blocked: other pods, Grafana, Prometheus, the Kubernetes
+# API, and anything else inside the VPC. Nothing may connect IN to a trial pod.
+# Enforced by the VPC CNI network policy agent (enableNetworkPolicy=true).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: trial-sandbox, namespace: rl-lab}
+spec:
+  podSelector: {matchLabels: {app: trial}}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    - to:
+        - podSelector: {matchLabels: {app: vllm}}
+      ports: [{protocol: TCP, port: 8000}]
+    - to:
+        # Exclude both the VPC (pods, nodes, the EKS API's network interfaces) and the
+        # Service IP range. The VPC CNI matches Service traffic on the ClusterIP, so
+        # without 10.100.0.0/16 here kubernetes.default.svc:443 would still be reachable.
+        - ipBlock: {cidr: 0.0.0.0/0, except: [192.168.0.0/16, 10.100.0.0/16]}
+      ports: [{protocol: TCP, port: 443}]

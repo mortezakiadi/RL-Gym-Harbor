@@ -1,0 +1,108 @@
+# Grafana dashboard for the RL lab, loaded by the Grafana sidecar (label grafana_dashboard=1).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rl-lab-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: '1'
+data:
+  rl-lab.json: "{\n \"title\": \"RL lab: rollouts and training\",\n \"uid\": \"rl-lab\"\
+    ,\n \"schemaVersion\": 39,\n \"time\": {\n  \"from\": \"now-3h\",\n  \"to\": \"\
+    now\"\n },\n \"refresh\": \"15s\",\n \"panels\": [\n  {\n   \"type\": \"timeseries\"\
+    ,\n   \"title\": \"Mean verifier reward per suite\",\n   \"gridPos\": {\n    \"\
+    x\": 0,\n    \"y\": 0,\n    \"w\": 8,\n    \"h\": 8\n   },\n   \"datasource\"\
+    : {\n    \"type\": \"prometheus\",\n    \"uid\": \"prometheus\"\n   },\n   \"\
+    targets\": [\n    {\n     \"expr\": \"rl_mean_reward{suite!=\\\"eval-smoke\\\"\
+    }\",\n     \"legendFormat\": \"{{suite}}\",\n     \"refId\": \"A\"\n    }\n  \
+    \ ],\n   \"fieldConfig\": {\n    \"defaults\": {\n     \"unit\": \"none\",\n \
+    \    \"min\": 0,\n     \"max\": 1\n    },\n    \"overrides\": []\n   },\n   \"\
+    options\": {}\n  },\n  {\n   \"type\": \"timeseries\",\n   \"title\": \"Pass rate\
+    \ (reward 1.0) per suite\",\n   \"gridPos\": {\n    \"x\": 8,\n    \"y\": 0,\n\
+    \    \"w\": 8,\n    \"h\": 8\n   },\n   \"datasource\": {\n    \"type\": \"prometheus\"\
+    ,\n    \"uid\": \"prometheus\"\n   },\n   \"targets\": [\n    {\n     \"expr\"\
+    : \"rl_pass_rate{suite!=\\\"eval-smoke\\\"}\",\n     \"legendFormat\": \"{{suite}}\"\
+    ,\n     \"refId\": \"A\"\n    }\n   ],\n   \"fieldConfig\": {\n    \"defaults\"\
+    : {\n     \"unit\": \"none\",\n     \"min\": 0,\n     \"max\": 1\n    },\n   \
+    \ \"overrides\": []\n   },\n   \"options\": {}\n  },\n  {\n   \"type\": \"bargauge\"\
+    ,\n   \"title\": \"Mean reward by order weight\",\n   \"gridPos\": {\n    \"x\"\
+    : 16,\n    \"y\": 0,\n    \"w\": 8,\n    \"h\": 8\n   },\n   \"datasource\": {\n\
+    \    \"type\": \"prometheus\",\n    \"uid\": \"prometheus\"\n   },\n   \"targets\"\
+    : [\n    {\n     \"expr\": \"rl_mean_reward_by_weight{suite!=\\\"eval-smoke\\\"\
+    }\",\n     \"legendFormat\": \"{{suite}} {{bucket}}\",\n     \"refId\": \"A\"\n\
+    \    }\n   ],\n   \"fieldConfig\": {\n    \"defaults\": {\n     \"unit\": \"none\"\
+    ,\n     \"min\": 0,\n     \"max\": 1\n    },\n    \"overrides\": []\n   },\n \
+    \  \"options\": {\n    \"orientation\": \"horizontal\",\n    \"displayMode\":\
+    \ \"gradient\"\n   }\n  },\n  {\n   \"type\": \"timeseries\",\n   \"title\": \"\
+    Trials finished\",\n   \"gridPos\": {\n    \"x\": 0,\n    \"y\": 8,\n    \"w\"\
+    : 8,\n    \"h\": 8\n   },\n   \"datasource\": {\n    \"type\": \"prometheus\"\
+    ,\n    \"uid\": \"prometheus\"\n   },\n   \"targets\": [\n    {\n     \"expr\"\
+    : \"rl_trials_total{suite!=\\\"eval-smoke\\\"}\",\n     \"legendFormat\": \"{{suite}}\"\
+    ,\n     \"refId\": \"A\"\n    }\n   ],\n   \"fieldConfig\": {\n    \"defaults\"\
+    : {\n     \"unit\": \"none\"\n    },\n    \"overrides\": []\n   },\n   \"options\"\
+    : {}\n  },\n  {\n   \"type\": \"timeseries\",\n   \"title\": \"Parse error rate\
+    \ (broken tool calls)\",\n   \"gridPos\": {\n    \"x\": 8,\n    \"y\": 8,\n  \
+    \  \"w\": 8,\n    \"h\": 8\n   },\n   \"datasource\": {\n    \"type\": \"prometheus\"\
+    ,\n    \"uid\": \"prometheus\"\n   },\n   \"targets\": [\n    {\n     \"expr\"\
+    : \"rl_parse_error_rate{suite!=\\\"eval-smoke\\\"}\",\n     \"legendFormat\":\
+    \ \"{{suite}}\",\n     \"refId\": \"A\"\n    }\n   ],\n   \"fieldConfig\": {\n\
+    \    \"defaults\": {\n     \"unit\": \"percentunit\",\n     \"min\": 0,\n    \
+    \ \"max\": 1\n    },\n    \"overrides\": []\n   },\n   \"options\": {}\n  },\n\
+    \  {\n   \"type\": \"timeseries\",\n   \"title\": \"Looked up the order first\"\
+    ,\n   \"gridPos\": {\n    \"x\": 16,\n    \"y\": 8,\n    \"w\": 8,\n    \"h\"\
+    : 8\n   },\n   \"datasource\": {\n    \"type\": \"prometheus\",\n    \"uid\":\
+    \ \"prometheus\"\n   },\n   \"targets\": [\n    {\n     \"expr\": \"rl_lookup_first_rate{suite!=\\\
+    \"eval-smoke\\\"}\",\n     \"legendFormat\": \"{{suite}}\",\n     \"refId\": \"\
+    A\"\n    }\n   ],\n   \"fieldConfig\": {\n    \"defaults\": {\n     \"unit\":\
+    \ \"percentunit\",\n     \"min\": 0,\n     \"max\": 1\n    },\n    \"overrides\"\
+    : []\n   },\n   \"options\": {}\n  },\n  {\n   \"type\": \"timeseries\",\n   \"\
+    title\": \"Zero-variance groups (teach GRPO nothing)\",\n   \"gridPos\": {\n \
+    \   \"x\": 0,\n    \"y\": 16,\n    \"w\": 8,\n    \"h\": 8\n   },\n   \"datasource\"\
+    : {\n    \"type\": \"prometheus\",\n    \"uid\": \"prometheus\"\n   },\n   \"\
+    targets\": [\n    {\n     \"expr\": \"rl_zero_variance_group_share{suite!=\\\"\
+    eval-smoke\\\"}\",\n     \"legendFormat\": \"{{suite}}\",\n     \"refId\": \"\
+    A\"\n    },\n    {\n     \"expr\": \"rl_train_zero_variance_share\",\n     \"\
+    legendFormat\": \"training batch\",\n     \"refId\": \"B\"\n    }\n   ],\n   \"\
+    fieldConfig\": {\n    \"defaults\": {\n     \"unit\": \"percentunit\",\n     \"\
+    min\": 0,\n     \"max\": 1\n    },\n    \"overrides\": []\n   },\n   \"options\"\
+    : {}\n  },\n  {\n   \"type\": \"timeseries\",\n   \"title\": \"Sandbox pods running\"\
+    ,\n   \"gridPos\": {\n    \"x\": 8,\n    \"y\": 16,\n    \"w\": 8,\n    \"h\"\
+    : 8\n   },\n   \"datasource\": {\n    \"type\": \"prometheus\",\n    \"uid\":\
+    \ \"prometheus\"\n   },\n   \"targets\": [\n    {\n     \"expr\": \"count(kube_pod_status_phase{namespace=\\\
+    \"rl-lab\\\",phase=\\\"Running\\\",pod=~\\\"trial-.*\\\"})\",\n     \"legendFormat\"\
+    : \"running trial pods\",\n     \"refId\": \"A\"\n    },\n    {\n     \"expr\"\
+    : \"count(kube_node_labels{label_pool=\\\"sandbox_gvisor\\\"})\",\n     \"legendFormat\"\
+    : \"gVisor nodes\",\n     \"refId\": \"B\"\n    }\n   ],\n   \"fieldConfig\":\
+    \ {\n    \"defaults\": {\n     \"unit\": \"none\"\n    },\n    \"overrides\":\
+    \ []\n   },\n   \"options\": {}\n  },\n  {\n   \"type\": \"timeseries\",\n   \"\
+    title\": \"vLLM requests in flight\",\n   \"gridPos\": {\n    \"x\": 16,\n   \
+    \ \"y\": 16,\n    \"w\": 8,\n    \"h\": 8\n   },\n   \"datasource\": {\n    \"\
+    type\": \"prometheus\",\n    \"uid\": \"prometheus\"\n   },\n   \"targets\": [\n\
+    \    {\n     \"expr\": \"sum(vllm:num_requests_running)\",\n     \"legendFormat\"\
+    : \"running\",\n     \"refId\": \"A\"\n    },\n    {\n     \"expr\": \"sum(vllm:num_requests_waiting)\"\
+    ,\n     \"legendFormat\": \"waiting\",\n     \"refId\": \"B\"\n    }\n   ],\n\
+    \   \"fieldConfig\": {\n    \"defaults\": {\n     \"unit\": \"none\"\n    },\n\
+    \    \"overrides\": []\n   },\n   \"options\": {}\n  },\n  {\n   \"type\": \"\
+    timeseries\",\n   \"title\": \"Stage 3: training reward per GRPO step\",\n   \"\
+    gridPos\": {\n    \"x\": 0,\n    \"y\": 24,\n    \"w\": 8,\n    \"h\": 8\n   },\n\
+    \   \"datasource\": {\n    \"type\": \"prometheus\",\n    \"uid\": \"prometheus\"\
+    \n   },\n   \"targets\": [\n    {\n     \"expr\": \"rl_train_mean_reward\",\n\
+    \     \"legendFormat\": \"batch mean reward\",\n     \"refId\": \"A\"\n    }\n\
+    \   ],\n   \"fieldConfig\": {\n    \"defaults\": {\n     \"unit\": \"none\"\n\
+    \    },\n    \"overrides\": []\n   },\n   \"options\": {}\n  },\n  {\n   \"type\"\
+    : \"timeseries\",\n   \"title\": \"Stage 3: policy staleness (versions behind)\"\
+    ,\n   \"gridPos\": {\n    \"x\": 8,\n    \"y\": 24,\n    \"w\": 8,\n    \"h\"\
+    : 8\n   },\n   \"datasource\": {\n    \"type\": \"prometheus\",\n    \"uid\":\
+    \ \"prometheus\"\n   },\n   \"targets\": [\n    {\n     \"expr\": \"rl_policy_staleness\"\
+    ,\n     \"legendFormat\": \"staleness\",\n     \"refId\": \"A\"\n    }\n   ],\n\
+    \   \"fieldConfig\": {\n    \"defaults\": {\n     \"unit\": \"none\"\n    },\n\
+    \    \"overrides\": []\n   },\n   \"options\": {}\n  },\n  {\n   \"type\": \"\
+    timeseries\",\n   \"title\": \"Stage 3: weight sync seconds and KL\",\n   \"gridPos\"\
+    : {\n    \"x\": 16,\n    \"y\": 24,\n    \"w\": 8,\n    \"h\": 8\n   },\n   \"\
+    datasource\": {\n    \"type\": \"prometheus\",\n    \"uid\": \"prometheus\"\n\
+    \   },\n   \"targets\": [\n    {\n     \"expr\": \"rl_weight_sync_seconds\",\n\
+    \     \"legendFormat\": \"sync seconds\",\n     \"refId\": \"A\"\n    },\n   \
+    \ {\n     \"expr\": \"rl_train_kl*100\",\n     \"legendFormat\": \"KL x 100\"\
+    ,\n     \"refId\": \"B\"\n    }\n   ],\n   \"fieldConfig\": {\n    \"defaults\"\
+    : {\n     \"unit\": \"none\"\n    },\n    \"overrides\": []\n   },\n   \"options\"\
+    : {}\n  }\n ]\n}"

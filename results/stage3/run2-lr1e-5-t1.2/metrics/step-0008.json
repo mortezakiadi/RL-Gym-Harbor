@@ -1,0 +1,17 @@
+{
+ "step": 8,
+ "policy": "policy-v0008",
+ "trials": 64,
+ "mean_reward": 0.55,
+ "lookup_first": 0.0,
+ "parse_error": 0.0,
+ "max_staleness": 0,
+ "weight_sync_seconds": 1.03,
+ "rollout_seconds": 56.3,
+ "train_seconds": 0.0,
+ "zero_variance_share": 1.0,
+ "trained_trajectories": 0,
+ "trained_tokens": 0,
+ "kl": 0.0,
+ "prompt_rebuild_mismatch": 0.0
+}

@@ -1,0 +1,8 @@
+{
+ "suite": "eval-stage3-after",
+ "model": "policy-v0031",
+ "trials": 500,
+ "mean_reward": 0.598,
+ "pass_rate": 0.33,
+ "lookup_first": 0.0
+}

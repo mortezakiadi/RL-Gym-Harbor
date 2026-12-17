@@ -1,0 +1,18 @@
+# The orchestrator, run once: puts one suite of trials on the queue and exits.
+# 100 eval tasks x 5 trials = 500 messages from one submission.
+apiVersion: batch/v1
+kind: Job
+metadata: {name: submit-eval-base, namespace: rl-lab}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: grpo-trainer       # may send queue messages
+      nodeSelector: {pool: sandbox}
+      containers:
+        - name: submit
+          image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/runner:v1
+          command: ["python", "/app/submit_suite.py", "--suite", "eval-base", "--split", "eval",
+                    "--trials", "5", "--model", "Qwen/Qwen2.5-0.5B-Instruct"]
+          env: [{name: QUEUE_URL, value: SQS_QUEUE_URL_HERE}]

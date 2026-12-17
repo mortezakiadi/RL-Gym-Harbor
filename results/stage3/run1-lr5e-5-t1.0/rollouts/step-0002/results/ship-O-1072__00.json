@@ -1,0 +1,1 @@
+{"reward": 1.0, "reason": "shipped with the cheapest valid carrier (fedex)", "looked_up_first": false, "tool_calls": ["ship"], "stop_reason": "model_stopped", "parse_error": false, "turns": 2, "suite": "stage3/rollouts/step-0002", "task_id": "ship-O-1072", "trial": 0, "model": "policy-v0002", "policy_version": 2, "group": "ship-O-1072", "pod": "trial-7gz59-dgh7c"}

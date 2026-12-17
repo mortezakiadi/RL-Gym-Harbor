@@ -1,0 +1,69 @@
+# Stage 2: the inference fleet. vLLM serves the model to every sandbox through
+# one Service, with the OpenAI-compatible API. The agent keeps its OpenAI client
+# and only points its base URL here, the same seam that would point at a
+# hosted model in production.
+#
+# One replica on one GPU is enough for a 0.5B model and a few dozen sandboxes.
+# The GPU node comes from the Karpenter "gpu" pool.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm
+  namespace: rl-lab
+  labels: {app: vllm}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: vllm}}
+  template:
+    metadata:
+      labels: {app: vllm}
+    spec:
+      # A Service named "vllm" makes Kubernetes inject VLLM_PORT=tcp://... into
+      # every pod, and vLLM reads VLLM_PORT as its own setting and refuses to start.
+      enableServiceLinks: false
+      nodeSelector: {pool: gpu}
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.35.0-x86_64
+          args:
+            - --model=Qwen/Qwen2.5-0.5B-Instruct
+            - --dtype=half                     # T4 has no bfloat16
+            - --max-model-len=4096
+            - --gpu-memory-utilization=0.85
+            - --enforce-eager                  # skip CUDA-graph capture: faster start
+            - --enable-auto-tool-choice        # OpenAI-style tool calls ...
+            - --tool-call-parser=hermes        # ... parsed from Qwen's <tool_call> format
+            - --port=8000
+          env:
+            - {name: HF_HOME, value: /cache/hf}
+          ports: [{name: http, containerPort: 8000}]
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 5
+            failureThreshold: 120
+          resources:
+            limits: {nvidia.com/gpu: 1, memory: 14Gi}
+            requests: {cpu: "2", memory: 8Gi}
+          volumeMounts:
+            - {name: cache, mountPath: /cache}
+            - {name: shm, mountPath: /dev/shm}
+      volumes:
+        - {name: cache, emptyDir: {}}
+        - {name: shm, emptyDir: {medium: Memory, sizeLimit: 2Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: vllm, namespace: rl-lab, labels: {app: vllm}}
+spec:
+  selector: {app: vllm}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+# Prometheus scrapes vLLM's own /metrics (tokens, queue, latency).
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata: {name: vllm, namespace: rl-lab}
+spec:
+  selector: {matchLabels: {app: vllm}}
+  podMetricsEndpoints: [{port: http, path: /metrics, interval: 15s}]

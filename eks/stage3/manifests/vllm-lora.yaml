@@ -1,0 +1,84 @@
+# Stage 3: the same vLLM fleet, now able to take new weights while it runs.
+# Changes from Stage 2 (eks/stage2/manifests/vllm.yaml):
+#   - --enable-lora and VLLM_ALLOW_RUNTIME_LORA_UPDATING=True: adapters can be
+#     loaded and unloaded through the API without a restart
+#   - a "sync" sidecar (Path A weight sync): downloads each adapter the trainer
+#     publishes to S3 into a shared volume and tells vLLM to load it
+#   - a second Service port, 8001, so the trainer can reach the sidecar
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm
+  namespace: rl-lab
+  labels: {app: vllm}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}            # one GPU: stop the old pod before starting the new one
+  selector: {matchLabels: {app: vllm}}
+  template:
+    metadata:
+      labels: {app: vllm}
+    spec:
+      enableServiceLinks: false          # see stage2 vllm.yaml: VLLM_PORT clash
+      serviceAccountName: vllm-sync      # IRSA: read stage3/policy/* only
+      nodeSelector: {pool: gpu}
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.35.0-x86_64
+          args:
+            - --model=Qwen/Qwen2.5-0.5B-Instruct
+            - --dtype=half
+            - --max-model-len=4096
+            - --gpu-memory-utilization=0.85
+            - --enforce-eager
+            - --enable-auto-tool-choice
+            - --tool-call-parser=hermes
+            - --enable-lora
+            - --max-lora-rank=16
+            - --max-loras=2                    # the current policy and the one before it
+            - --port=8000
+          env:
+            - {name: HF_HOME, value: /cache/hf}
+            - {name: VLLM_ALLOW_RUNTIME_LORA_UPDATING, value: "True"}
+          ports: [{name: http, containerPort: 8000}]
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 5
+            failureThreshold: 120
+          resources:
+            limits: {nvidia.com/gpu: 1, memory: 14Gi}
+            requests: {cpu: "2", memory: 8Gi}
+          volumeMounts:
+            - {name: cache, mountPath: /cache}
+            - {name: shm, mountPath: /dev/shm}
+            - {name: adapters, mountPath: /adapters}
+        - name: sync
+          image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/runner:v3
+          command: ["python", "/app/vllm_sync.py"]
+          env: [{name: BUCKET, value: rl-gym-harbor-lab-ceb31d4c}]
+          ports: [{name: sync, containerPort: 8001}]
+          resources: {requests: {cpu: 100m, memory: 128Mi}}
+          volumeMounts: [{name: adapters, mountPath: /adapters}]
+      volumes:
+        - {name: cache, emptyDir: {}}
+        - {name: shm, emptyDir: {medium: Memory, sizeLimit: 2Gi}}
+        - {name: adapters, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: vllm, namespace: rl-lab, labels: {app: vllm}}
+spec:
+  selector: {app: vllm}
+  ports:
+    - {name: http, port: 8000, targetPort: 8000}
+---
+# The trainer reaches the sync sidecar through its own Service name.
+apiVersion: v1
+kind: Service
+metadata: {name: vllm-sync, namespace: rl-lab}
+spec:
+  selector: {app: vllm}
+  ports:
+    - {name: sync, port: 8001, targetPort: 8001}

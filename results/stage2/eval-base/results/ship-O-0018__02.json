@@ -1,0 +1,1 @@
+{"reward": 1.0, "reason": "shipped with the cheapest valid carrier (fedex)", "looked_up_first": false, "tool_calls": ["ship"], "stop_reason": "model_stopped", "parse_error": false, "turns": 2, "suite": "eval-base", "task_id": "ship-O-0018", "trial": 2, "model": "Qwen/Qwen2.5-0.5B-Instruct", "policy_version": 0, "group": "ship-O-0018", "pod": "trial-jt5jf-j9pwd"}

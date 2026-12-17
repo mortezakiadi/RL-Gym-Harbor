@@ -1,0 +1,1 @@
+{"reward": 1.0, "reason": "shipped with the cheapest valid carrier (ups)", "looked_up_first": false, "tool_calls": ["ship"], "stop_reason": "model_stopped", "parse_error": false, "turns": 2, "suite": "stage3/rollouts/step-0001", "task_id": "ship-O-1198", "trial": 5, "model": "policy-v0001", "policy_version": 1, "group": "ship-O-1198", "pod": "trial-r98gx-dglvh"}

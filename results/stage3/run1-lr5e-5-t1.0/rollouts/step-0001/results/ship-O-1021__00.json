@@ -1,0 +1,1 @@
+{"reward": 0.4, "reason": "shipped with fedex, but usps was cheaper for 5kg", "looked_up_first": false, "tool_calls": ["ship"], "stop_reason": "model_stopped", "parse_error": false, "turns": 2, "suite": "stage3/rollouts/step-0001", "task_id": "ship-O-1021", "trial": 0, "model": "policy-v0001", "policy_version": 1, "group": "ship-O-1021", "pod": "trial-5q6ss-nvh7f"}

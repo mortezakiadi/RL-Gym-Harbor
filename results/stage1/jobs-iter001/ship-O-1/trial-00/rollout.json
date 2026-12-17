@@ -1,0 +1,1 @@
+{"policy_version": 1, "task": "ship-O-1", "trial": 0, "pod": "trial-ship-o-1-i0001-jknxq-0", "reward": 1.0, "reason": "shipped with the cheapest valid carrier (usps)", "trajectory": [{"observation": "start", "action": 1, "tool": "ship_usps", "probs": [0.2, 0.2, 0.2, 0.2, 0.2]}]}

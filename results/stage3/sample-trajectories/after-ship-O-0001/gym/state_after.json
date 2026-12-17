@@ -1,0 +1,12 @@
+{
+  "orders": {
+    "O-0001": {
+      "weight_kg": 3,
+      "status": "shipped",
+      "carrier": "fedex",
+      "cost": 20
+    }
+  },
+  "episode_over": true,
+  "calls": 1
+}

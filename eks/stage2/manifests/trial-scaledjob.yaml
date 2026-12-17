@@ -1,0 +1,89 @@
+# Stage 2: the sandbox. KEDA turns queue depth into trial Jobs.
+# One message in SQS = one Job = one pod = one trial.
+#
+# The pod copies Harbor's container layout, using native Kubernetes sidecars
+# (an init container with restartPolicy: Always keeps running beside the rest):
+#   1. fetch    (init)            takes one message off the queue -> /logs/task.json
+#   2. gym      (init, sidecar)   the MCP server; runs for the whole trial
+#   3. agent    (init)            the thin agent loop; talks to vLLM and to the gym
+#   4. verifier (main container)  starts only after the agent has exited, grades
+#                                 the evidence in /logs, uploads it, deletes the message
+# The four containers share only the /logs volume. Only the verifier's image
+# holds the answer key, and it starts after the agent is gone.
+#
+# The whole pod runs under gVisor (runtimeClassName: gvisor): the agent's
+# actions execute against gVisor's user-space kernel, not the host kernel.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledJob
+metadata: {name: trial, namespace: rl-lab}
+spec:
+  pollingInterval: 5
+  maxReplicaCount: 40                 # at most 40 trials at once
+  successfulJobsHistoryLimit: 5
+  failedJobsHistoryLimit: 20
+  scalingStrategy: {strategy: accurate}
+  # By default KEDA DELETES running Jobs when this ScaledJob is edited. Mid-run
+  # that orphans their queue messages until the visibility timeout (10 min).
+  # "gradual" lets running trials finish and applies the change to new Jobs only.
+  rollout: {strategy: gradual}
+  triggers:
+    - type: aws-sqs-queue
+      authenticationRef: {name: keda-aws}
+      metadata:
+        queueURL: SQS_QUEUE_URL_HERE
+        queueLength: "1"              # one Job per waiting message
+        scaleOnInFlight: "false"      # messages already taken by a pod need no new pod
+        awsRegion: us-west-2
+  jobTargetRef:
+    backoffLimit: 0                   # a failed trial is retried through the queue, not here
+    ttlSecondsAfterFinished: 300
+    template:
+      metadata:
+        labels: {app: trial, stage: "2"}
+      spec:
+        runtimeClassName: gvisor
+        restartPolicy: Never
+        serviceAccountName: trial-runner
+        initContainers:
+          - name: fetch
+            image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/runner:v1
+            command: ["python", "/app/fetch.py"]
+            env: [{name: QUEUE_URL, value: SQS_QUEUE_URL_HERE}]
+            volumeMounts: [{name: logs, mountPath: /logs}]
+            resources: {requests: {cpu: 50m, memory: 64Mi}}
+          - name: gym
+            image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/gym:v1
+            restartPolicy: Always       # native sidecar: stays up while the agent works
+            startupProbe:            # the gym listens on 127.0.0.1 only, so probe from inside
+              exec: {command: ["python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), 1)"]}
+              periodSeconds: 1
+              failureThreshold: 60
+            volumeMounts: [{name: logs, mountPath: /logs}]
+            # Requests were 50m at first, which let Karpenter pack 40 trial pods onto
+            # one small node. 250m spreads them over more nodes.
+            resources: {requests: {cpu: 250m, memory: 128Mi}}
+          - name: agent
+            image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/agent:v2
+            env:
+              - {name: LLM_BASE_URL, value: "http://vllm.rl-lab.svc:8000/v1"}
+              - {name: MAX_TURNS, value: "4"}
+            volumeMounts: [{name: logs, mountPath: /logs}]
+            resources: {requests: {cpu: 150m, memory: 128Mi}}
+        containers:
+          - name: verifier
+            image: ACCOUNT.dkr.ecr.us-west-2.amazonaws.com/rl-lab/runner:v1
+            command: ["python", "/app/verify.py"]
+            env:
+              - {name: BUCKET, value: rl-gym-harbor-lab-ceb31d4c}
+              - {name: QUEUE_URL, value: SQS_QUEUE_URL_HERE}
+            volumeMounts: [{name: logs, mountPath: /logs}]
+            resources: {requests: {cpu: 50m, memory: 64Mi}}
+        volumes:
+          - {name: logs, emptyDir: {}}
+---
+# KEDA reads the queue depth with its own IRSA identity (sqs:GetQueueAttributes only).
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata: {name: keda-aws, namespace: rl-lab}
+spec:
+  podIdentity: {provider: aws, identityOwner: keda}

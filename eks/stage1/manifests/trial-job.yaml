@@ -1,0 +1,30 @@
+# The trial Job template. The GRPO controller fills in image, args,
+# completions and labels, then creates one of these per GRPO group.
+# One Indexed Job = one group; each of its pods runs ONE episode.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: trial-
+  namespace: rl-lab
+  labels: {app: trial, stage: "1"}
+spec:
+  completionMode: Indexed          # each pod gets JOB_COMPLETION_INDEX = 0..7
+  completions: 8                   # group size (overwritten by the controller)
+  parallelism: 8
+  backoffLimit: 0                  # a failed trial is a result, not a retry
+  ttlSecondsAfterFinished: 120     # Jobs must clean themselves up at scale
+  template:
+    metadata:
+      labels: {app: trial, stage: "1"}
+    spec:
+      restartPolicy: Never
+      nodeSelector: {pool: sandbox}
+      serviceAccountName: sandbox-writer    # IRSA: may read the policy, write rollouts
+      containers:
+        - name: trial
+          image: REPLACED_BY_CONTROLLER
+          command: ["python", "/app/trial_entrypoint.py"]
+          args: []
+          resources:
+            requests: {cpu: "100m", memory: "128Mi"}
+            limits: {memory: "256Mi"}

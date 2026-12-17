@@ -1,0 +1,1 @@
+{"reward": 0.4, "reason": "shipped with fedex, but ups was cheaper for 7kg", "looked_up_first": false, "tool_calls": ["ship"], "stop_reason": "model_stopped", "parse_error": false, "turns": 2, "suite": "eval-base", "task_id": "ship-O-0042", "trial": 1, "model": "Qwen/Qwen2.5-0.5B-Instruct", "policy_version": 0, "group": "ship-O-0042", "pod": "trial-dghmv-wbss8"}

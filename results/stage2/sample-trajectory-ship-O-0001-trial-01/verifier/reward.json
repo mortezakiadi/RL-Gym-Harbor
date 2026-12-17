@@ -1,0 +1,11 @@
+{
+  "reward": 0.0,
+  "reason": "order was never shipped",
+  "looked_up_first": false,
+  "tool_calls": [
+    "ship"
+  ],
+  "stop_reason": "model_stopped",
+  "parse_error": false,
+  "turns": 2
+}

@@ -1,0 +1,58 @@
+# eksctl config for the lab cluster.
+# One EKS control plane, two node pools:
+#   sandbox : spot Graviton CPU nodes that run one trial (episode) per pod
+#   gpu     : one NVIDIA A10G node that runs the Part 2 GRPO training on a real LLM
+# Create:  eksctl create cluster -f eks/cluster.yaml
+# Delete:  eksctl delete cluster -f eks/cluster.yaml --disable-nodegroup-eviction
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: rl-gym-harbor-lab
+  region: us-west-2
+  tags:
+    project: rl-gym-harbor-lab
+
+iam:
+  withOIDC: true                     # needed for IRSA (per-pod AWS permissions)
+  serviceAccounts:
+    # The trial pods: may read the policy and write rollouts. Nothing else.
+    - metadata: {name: sandbox-writer, namespace: rl-lab}
+      attachPolicy:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: ["s3:GetObject", "s3:PutObject"]
+            Resource: ["arn:aws:s3:::rl-gym-harbor-lab-ceb31d4c/*"]
+    # The GRPO controller and the GPU trainer: read rollouts, write policies and results.
+    - metadata: {name: grpo-trainer, namespace: rl-lab}
+      attachPolicy:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: ["s3:GetObject", "s3:PutObject"]
+            Resource: ["arn:aws:s3:::rl-gym-harbor-lab-ceb31d4c/*"]
+          - Effect: Allow
+            Action: ["s3:ListBucket"]
+            Resource: ["arn:aws:s3:::rl-gym-harbor-lab-ceb31d4c"]
+
+managedNodeGroups:
+  - name: sandbox
+    instanceTypes: ["m7g.large", "m6g.large", "c7g.large"]   # Graviton (arm64)
+    spot: true                       # trials are retry-safe, so spot is fine
+    minSize: 1
+    desiredCapacity: 2
+    maxSize: 4
+    labels: {pool: sandbox}
+    tags: {project: rl-gym-harbor-lab}
+
+  - name: gpu
+    instanceType: g5.xlarge          # 1x NVIDIA A10G, 24 GB
+    minSize: 0
+    desiredCapacity: 1
+    maxSize: 1
+    volumeSize: 120
+    labels: {pool: gpu}
+    taints:                          # only GPU work may land here
+      - {key: nvidia.com/gpu, value: "true", effect: NoSchedule}
+    tags: {project: rl-gym-harbor-lab}
