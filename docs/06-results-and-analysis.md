@@ -176,4 +176,8 @@ Prometheus here has no persistent volume. When spot replaced its node, the histo
 <a id="teardown"></a>
 ## Teardown
 
-See the end of the [walkthrough](04-lab-walkthrough.md#teardown). The cluster and everything tagged for this lab were deleted after the runs.
+[eks/teardown.sh](../eks/teardown.sh) deleted the cluster and everything created for it. Each kind of resource was then checked directly: no instances, volumes, network interfaces or launch templates left, the NAT gateway deleted, no VPC, no CloudFormation stacks, no IAM roles or policies, no queue, no image repositories, and the bucket gone (404). An empty line under a heading means nothing was found.
+
+![Teardown](screenshots/teardown.png)
+
+The tag search (`get-resources`) still lists terminated instances and deleted network interfaces for a while after deletion. Check each service directly, as above, before concluding something is still running.
