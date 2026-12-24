@@ -1,0 +1,11 @@
+{
+ "label": "after",
+ "model": "policy-v0017",
+ "tries": 80,
+ "mean_outcome": 0.2575,
+ "success_rate": 0.1125,
+ "evidence_first": 0.425,
+ "tool_calls_per_run": 6.025,
+ "parse_errors": 0.025,
+ "rule_breaks_per_run": 0.25
+}

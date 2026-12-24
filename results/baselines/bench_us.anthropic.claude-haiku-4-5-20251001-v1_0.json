@@ -1,0 +1,1014 @@
+[
+ {
+  "task": "INC-4197",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "Checkout service deployed v1.24.6 at 12:26 UTC with new product-recommendation call. Logs show repeated \"OutOfMemoryError: Java heap space\" starting at 12:32 UTC. Memory usage spiked to 677-922 MB (against 1GB limit), causing service crashes and 503 upstream connect errors at api-gateway."
+  }
+ },
+ {
+  "task": "INC-4402",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service deployed at 16:31 UTC with CPU limit reduced from 2000m to 200m. Starting 16:38 UTC, search shows 71-78% cpu_throttled_pct and liveness probe deadline exceeded errors. This caused 503 errors propagating upstream through catalog to api-gateway, resulting in p99 latency spike to 1194ms."
+  }
+ },
+ {
+  "task": "INC-4182",
+  "reward": 0.0,
+  "reason": "blamed search, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search",
+   "cause": "connection_pool_exhausted",
+   "evidence": "Search service error logs show \"call to search-index failed: timeout after 3000ms\" and \"dependency search-index unavailable\" errors starting around 16:37 UTC. The search service has 9-11% error rate and high p99 latency (486-609ms) during the incident, causing the catalog service to fail with timeouts, which cascades to api-gateway and web-frontend reaching 15.3% error rate."
+  }
+ },
+ {
+  "task": "INC-4657",
+  "reward": 1.0,
+  "reason": "right service and cause (users-db: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "users-db",
+   "cause": "disk_full",
+   "evidence": "users-db disk usage jumped from 56% to 100% at 10:50 UTC, with PostgreSQL errors \"No space left on device\" and \"could not extend file\", causing auth service failures and cascading api-gateway latency spike to 1724ms p99."
+  }
+ },
+ {
+  "task": "INC-4363",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "checkout service logs show repeated \"OutOfMemoryError: Java heap space\" and \"MemoryError: unable to allocate array\" errors from 09:22:29 onwards. Memory usage spikes from 1843MB to 3945MB (approaching 4GB limit), causing high CPU (74-88%), restarts, and p99 latency degradation from 100ms to 1200ms+. This follows the deployment at 07:02 UTC that added per-request response caching, which is likely leaking memory."
+  }
+ },
+ {
+  "task": "INC-4556",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "Checkout service logs show \"fatal error: runtime: out of memory\" errors starting at 15:21 UTC after the 11:34 UTC deployment. Memory metrics show unstable spikes from 461MB to 720-951MB range during the incident window. This causes api-gateway upstream connection failures and 503 errors affecting customers."
+  }
+ },
+ {
+  "task": "INC-4268",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "Checkout service shows repeated OOMKilled restarts (exit code 137), memory usage growing to 878MB, and \"GC overhead high: 71%\" warnings and \"fatal error: runtime: out of memory\" errors starting at 13:26 UTC, shortly after the v4.17.11 deployment at 10:43 UTC that added a product-recommendation call. This memory leak causes checkout to become unavailable, leading to 503/504 errors in api-gateway and 22.6% error rate in web-frontend."
+  }
+ },
+ {
+  "task": "INC-4356",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: expired_credentials)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "get_metrics",
+   "get_config",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "expired_credentials",
+   "evidence": "Auth service logs show \"password authentication failed for user \\\"auth\\\"\" errors starting at 17:35-17:40 UTC. Config shows DB_PASSWORD_SECRET was rotated during this window. Auth error rate jumped to 34% and p99 latency to 283ms, causing api-gateway p99 latency to spike to 807-907ms with 504 upstream timeouts."
+  }
+ },
+ {
+  "task": "INC-4671",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service CPU limit was reduced from 2000m to 300m at 15:25 UTC, causing cpu_throttled_pct to spike to 100%, 95%, 84%, 100%, 81% in subsequent buckets, with P99 latency jumping from ~95ms to 2300-2800ms. Liveness probe failures appear in logs (\"liveness probe deadline exceeded\"), and dependent services (catalog, api-gateway) show cascading 503/504 errors."
+  }
+ },
+ {
+  "task": "INC-4547",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service deployed at 09:10 UTC with CPU limit reduced from 2000m to 250m. CPU throttling jumped to 76-93% and latency increased from ~90ms to 2000+ms, causing liveness probe failures and timeouts that cascaded to catalog service errors (38.4% error rate)."
+  }
+ },
+ {
+  "task": "INC-4633",
+  "reward": 1.0,
+  "reason": "right service and cause (search: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "memory_leak",
+   "evidence": "Search service logs show continuous OutOfMemoryError/MemoryError starting at 13:33:55 UTC, with memory usage spiking to 3.8GB (exceeding 4GB limit) and service restarts. This is after the 10:44 UTC deploy of v1.18.8 (JSON library upgrade), causing catalog service to experience 2308ms p99 latency due to timeouts waiting for search responses."
+  }
+ },
+ {
+  "task": "INC-4629",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: expired_credentials)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "expired_credentials",
+   "evidence": "Auth service logs show repeated \"password authentication failed for user 'auth'\" errors starting at 14:40 UTC, correlating with the DB_PASSWORD_SECRET rotation at 14:38 UTC noted in the config. The auth service was not redeployed with the new credentials, causing it to fail connections to users-db and resulting in 503/504 errors propagated back through api-gateway to customers."
+  }
+ },
+ {
+  "task": "INC-4480",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service CPU limit was reduced from 2000m to 200m at 13:30 UTC, causing CPU throttling to spike from 0.5% to 39-86% and liveness probe failures starting at 13:33 UTC. This made search unavailable, causing catalog service to fail with 32% error rate."
+  }
+ },
+ {
+  "task": "INC-4342",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "Checkout service memory spikes from 1843 MB to 3708 MB starting at 10:38 UTC, with repeated OutOfMemoryError logs (\"java.lang.OutOfMemoryError: Java heap space\"). This correlates with the error rate spike to 8.2% and latency spike to 1643ms observed in api-gateway. The memory leak likely introduced by the 07:34 UTC deploy that added \"per-request response caching\"."
+  }
+ },
+ {
+  "task": "INC-4589",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "Elasticsearch disk usage jumped from ~78% to 96% around 08:54 UTC. The search-index logs show \"flood stage disk watermark [95%] exceeded\" errors starting at 09:01 UTC, with repeated \"disk usage exceeded flood-stage watermark\" cluster block exceptions. This causes search-index to reject requests, which cascades through search \u2192 catalog \u2192 api-gateway, resulting in the 25.1% error rate on api-gateway at 09:09 UTC."
+  }
+ },
+ {
+  "task": "INC-4624",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "search-index disk_used_pct jumped from 65% to 97% at 18:05 UTC, causing the service to become unavailable. This cascaded through search and catalog services, resulting in api-gateway p99 latency of 1868ms. Error logs show search-index returning 503 Service Unavailable and timeout errors starting at 18:12 UTC."
+  }
+ },
+ {
+  "task": "INC-4428",
+  "reward": 0.0,
+  "reason": "blamed catalog, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "catalog",
+   "cause": "bad_config_deploy",
+   "evidence": "Catalog service deployed at 17:38 UTC (3 minutes before alert at 17:41 UTC) with \"add a health-check endpoint\". This triggered a cascade: the new health-check endpoint is making aggressive requests to search service, which then calls search-index, causing search-index disk to fill to 98%. Search service errors increase from 0.6% to 14%, catalog errors increase to 12%, and api-gateway error rate spikes to 45% at 17:41 UTC with latency jumping from 123ms to 1412ms p99."
+  }
+ },
+ {
+  "task": "INC-4112",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "search_logs"
+  ],
+  "evidence_first": true,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4244",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "get_metrics"
+  ],
+  "evidence_first": false,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4551",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service CPU limit was reduced from 2000m to 300m in deploy v1.19.5 at 12:41 UTC, causing CPU throttling to spike up to 88%, liveness probes to fail, and downstream catalog service to timeout when calling search. This cascaded to api-gateway returning 503 errors (24.7% error rate)."
+  }
+ },
+ {
+  "task": "INC-4238",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service deployed at 12:51 UTC with CPU limit reduced from 2000m to 200m. CPU throttling immediately spiked to 78% and remained at 30-79% afterward, causing liveness probe failures, slow requests (2000-2700ms latency), and 503 errors. Catalog service depends on search, so its p99 latency jumped from 90ms to 1793ms as requests timeout waiting for the unavailable search service."
+  }
+ },
+ {
+  "task": "INC-4673",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "Checkout service logs show repeated \"OutOfMemoryError: Java heap space\" errors starting at 14:16 UTC, and memory metrics show rapid increase from 1843 MB to 3861 MB, coinciding with the 11:54 UTC deploy that added a new product-recommendation call. This causes the service to crash repeatedly, making it unavailable to api-gateway and causing the 28.1% error rate spike."
+  }
+ },
+ {
+  "task": "INC-4594",
+  "reward": 1.0,
+  "reason": "right service and cause (inventory: expired_credentials)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "inventory",
+   "cause": "expired_credentials",
+   "evidence": "Inventory service logs show repeated \"FATAL: password authentication failed for user 'inventory'\" errors starting at 13:45 UTC (when DB credentials were rotated), causing connection failures to orders-db. This cascaded through checkout \u2192 api-gateway \u2192 web-frontend, resulting in 27.5% error rate at the customer-facing layer."
+  }
+ },
+ {
+  "task": "INC-4520",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: bad_config_deploy)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "bad_config_deploy",
+   "evidence": "Auth service deployed at 17:50 UTC (v1.9.12) with SESSION_SIGNING_KEY_ID config migration to 'key-2026-10', but logs show repeated \"token verification failed: unknown signing key id key-2026-10\" errors starting at 18:02 UTC, causing api-gateway to report 23.7% error rate from 503 upstream errors."
+  }
+ },
+ {
+  "task": "INC-4597",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: expired_credentials)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "expired_credentials",
+   "evidence": "Auth service logs show \"FATAL: password authentication failed for user 'auth'\" starting at 11:56 UTC. The DB_PASSWORD_SECRET was rotated at 2026-11-28 but the auth service credentials were not updated, causing it to fail all database connections and triggering cascading 503 errors in api-gateway and web-frontend."
+  }
+ },
+ {
+  "task": "INC-4345",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: expired_credentials)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "expired_credentials",
+   "evidence": "Auth service cannot connect to users-db: \"FATAL: password authentication failed for user 'auth'\". The database password secret was rotated (users-db-auth rotated 2026-11-09) but the auth service was not updated with the new credentials, causing authentication failures that cascade to api-gateway (503 errors) and web-frontend (28.9% error rate)."
+  }
+ },
+ {
+  "task": "INC-4214",
+  "reward": 1.0,
+  "reason": "right service and cause (users-db: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "users-db",
+   "cause": "disk_full",
+   "evidence": "users-db disk_used_pct jumped from 68% to 100% at 12:23 UTC, causing authentication failures and timeouts. Auth service logs show continuous 'users-db unavailable' errors, triggering cascading failures through api-gateway to web-frontend with p99 latency reaching 1561ms."
+  }
+ },
+ {
+  "task": "INC-4652",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "Elasticsearch disk usage jumped from 61% to 97% at 14:38 UTC coinciding with the catalog service deployment at 14:36 UTC. Elasticsearch logs show repeated \"flood stage disk watermark [95%] exceeded\" errors, causing the index to be marked read-only. This blocks all dependent services: search fails (error rate 17-26%), catalog fails (error rate 14-27%), and web-frontend latency spikes to 1161ms p99."
+  }
+ },
+ {
+  "task": "INC-4315",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service CPU limit reduced from 2000m to 200m in deploy at 10:58 UTC. At 11:00 UTC, CPU throttling jumped to 85%+, causing latency to spike from 100ms to 1386ms p99, error rate to 2.9%+, and cascading failures through catalog and api-gateway to web-frontend (p99 latency 3229ms). Logs show repeated \"liveness probe deadline exceeded\" errors."
+  }
+ },
+ {
+  "task": "INC-4251",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "Search-index disk usage jumped from 73% to 96% at 16:34 UTC, triggering Elasticsearch flood-stage watermark errors blocking the products_v8 index with read-only status. Error logs show repeated \"flood stage disk watermark [95%] exceeded\" and \"cluster_block_exception\" messages, causing search service failures (5% error rate) which cascaded through catalog (24-33%) to api-gateway and web-frontend."
+  }
+ },
+ {
+  "task": "INC-4368",
+  "reward": 1.0,
+  "reason": "right service and cause (search: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "memory_leak",
+   "evidence": "Search service deployed v3.19.0 at 10:39 UTC with JSON library upgrade; logs show continuous OutOfMemoryError and MemoryError starting 14:43:24 UTC; memory metrics show wild oscillation (922MB to 1948MB) hitting 2Gi limit; 3 restarts recorded; causes search failures which propagate to catalog (timeout errors) and then to api-gateway (p99 latency 2042ms)."
+  }
+ },
+ {
+  "task": "INC-4152",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "Elasticsearch disk usage jumped to 96% at 16:35 UTC, triggering flood-stage watermark errors that blocked the products_v8 index, causing cascade failures in search and catalog services with error rates exceeding 5%."
+  }
+ },
+ {
+  "task": "INC-4656",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "Checkout service logs show repeated OutOfMemoryError and \"unable to allocate array\" errors starting at 16:32 UTC. Memory usage spikes from 922MB to 1800-1824MB, CPU jumps from ~23% to 71-82%, and latency increases from 95ms to 2300ms+. This correlates with the JSON library upgrade deployed at 13:52 UTC, suggesting the library upgrade introduced a memory leak."
+  }
+ },
+ {
+  "task": "INC-4253",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service deployed at 12:47 UTC with CPU limit reduced from 2000m to 300m, causing 78-89% CPU throttling starting at 12:50 UTC. Liveness probe deadline exceeded errors indicate service cannot respond to health checks. High latency (3300-3700ms) cascades to catalog and api-gateway causing 29.6% error rate."
+  }
+ },
+ {
+  "task": "INC-4158",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service CPU limit was reduced from 2000m to 250m at 10:18 UTC. This caused CPU throttling to spike to 122% with p99 latency increasing from 79ms to 2459ms and liveness probe deadlines exceeded, directly impacting catalog service which depends on it."
+  }
+ },
+ {
+  "task": "INC-4354",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service deployed at 17:15 UTC with CPU limit reduced from 2000m to 200m; metrics show 73-109% CPU throttling after deployment; logs show \"liveness probe deadline exceeded\" errors starting 17:25 UTC; catalog and api-gateway cannot reach search causing 503 errors and cascading failures to web-frontend"
+  }
+ },
+ {
+  "task": "INC-4487",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "Checkout service logs show \"fatal error: out of memory\" at 12:52:13 and 12:53:37 UTC, with repeated OOMKilled restarts (exit code 137) at 12:57:30 and 12:57:51. Memory usage spiked from 461 MB baseline to 651-963 MB range starting at 12:23 UTC, causing high GC overhead (76-87%), which explains the p99 latency increase from 100ms to 1000ms+ and 3-5% error rate. Timing correlates with payments service deploy at 12:21 UTC."
+  }
+ },
+ {
+  "task": "INC-4461",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service CPU limit was reduced from 2000m to 200m in deployment at 12:26 UTC, causing CPU throttling of 71-107% starting at 12:30 UTC. This caused p99 latency to spike to 1300-1500ms and error rate to jump to 3.3-5.1%, cascading to api-gateway where p99 latency reached 1360ms and error rate hit 32-39%."
+  }
+ },
+ {
+  "task": "INC-4593",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: expired_credentials)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "expired_credentials",
+   "evidence": "Auth service logs show \"FATAL: password authentication failed for user 'auth'\" errors starting at 15:16 UTC. The users-db password was rotated at 14:51 UTC (per config: 'rotated 2026-12-04, 33 min into the window'), but the auth service is still using the old credentials. This causes auth requests to fail, cascading to api-gateway which shows error rates of 16-17% and p99 latency of 2600-2981 ms starting around 14:54 UTC."
+  }
+ },
+ {
+  "task": "INC-4229",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "Elasticsearch disk usage jumped from 74% to 98% at 09:04-09:05 UTC, triggering flood-stage watermark errors. Logs show \"flood stage disk watermark [95%] exceeded\" and \"index blocked by disk usage exceeded flood-stage watermark\", causing search queries to fail and cascading latency issues to catalog service (p99 latency went from 134ms to 1883ms)."
+  }
+ }
+]

@@ -1,8 +1,0 @@
-{
-  "final_eval_reward": 0.965,
-  "iterations": 400,
-  "group_size": 8,
-  "trial_pods": 9600,
-  "wall_minutes": 178.9,
-  "policy_table": "observation   get_order  ship_usps   ship_ups ship_fedex       done\nstart              0.99       0.00       0.00       0.01       0.00\nw:light            0.01       0.97       0.01       0.01       0.00\nw:medium           0.02       0.01       0.96       0.01       0.01\nw:heavy            0.02       0.01       0.01       0.96       0.01"
-}

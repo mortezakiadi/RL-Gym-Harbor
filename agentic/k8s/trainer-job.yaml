@@ -1,0 +1,47 @@
+# The GRPO trainer: publishes the adapter, fills the queue, waits for the scored tries, learns.
+# Runs on its own GPU node, never next to the vLLM server.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: agentic-grpo
+  namespace: rl-canvas
+  labels: {app: agentic-grpo}
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: agentic-grpo}
+      annotations: {karpenter.sh/do-not-disrupt: "true"}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: rl-trainer
+      nodeSelector: {eks.amazonaws.com/compute-type: auto, eks.amazonaws.com/instance-family: GPU_FAMILY}
+      tolerations: [{key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}]
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector: {matchLabels: {app: vllm-agent}}
+              topologyKey: kubernetes.io/hostname
+      containers:
+        - name: trainer
+          image: pytorch/pytorch:2.7.1-cuda12.6-cudnn9-runtime
+          command: ["bash", "-c"]
+          args:
+            - |
+              set -eo pipefail
+              pip install -q --no-cache-dir transformers==4.53.2 peft==0.16.0 accelerate==1.8.1 boto3
+              python /cfg/trainer.py 2>&1 | tee /work/log.txt
+              python -c "import boto3; boto3.client('s3').upload_file('/work/log.txt', '$BUCKET', 'runs/agentic/log.txt')"
+          env:
+            - {name: BUCKET, value: YOUR_BUCKET}
+            - {name: QUEUE_URL, value: YOUR_QUEUE_URL}
+            - {name: AWS_REGION, value: YOUR_REGION}
+            - {name: AWS_DEFAULT_REGION, value: YOUR_REGION}
+            - {name: RLC_MAX_STEPS, value: "TRIAL_STEPS"}
+            - {name: HF_HOME, value: /work/hf}
+          resources: {limits: {nvidia.com/gpu: 1}, requests: {cpu: "2", memory: 24Gi}}
+          volumeMounts: [{name: cfg, mountPath: /cfg}, {name: work, mountPath: /work}]
+      volumes:
+        - {name: cfg, configMap: {name: agentic-trainer}}
+        - {name: work, emptyDir: {sizeLimit: 60Gi}}

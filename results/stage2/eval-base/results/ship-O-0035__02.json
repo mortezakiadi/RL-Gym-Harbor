@@ -1,1 +1,0 @@
-{"reward": 0.0, "reason": "a carrier refused the package and the window was lost", "looked_up_first": false, "tool_calls": ["ship"], "stop_reason": "model_stopped", "parse_error": false, "turns": 2, "suite": "eval-base", "task_id": "ship-O-0035", "trial": 2, "model": "Qwen/Qwen2.5-0.5B-Instruct", "policy_version": 0, "group": "ship-O-0035", "pod": "trial-79fpg-tx8fd"}

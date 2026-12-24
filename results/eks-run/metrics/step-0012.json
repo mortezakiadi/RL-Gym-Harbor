@@ -1,0 +1,16 @@
+{
+ "step": 12,
+ "policy": "policy-v0012",
+ "tries": 32,
+ "mean_outcome": 0.16875,
+ "evidence_first": 0.28125,
+ "max_staleness": 0,
+ "weight_sync_seconds": 1.61,
+ "rollout_seconds": 160.8,
+ "mean_score": 0.204534375,
+ "zero_variance_share": 0.0,
+ "trained_trajectories": 32,
+ "trained_tokens": 21854,
+ "kl": 0.0,
+ "broken_rules": 0.28125
+}

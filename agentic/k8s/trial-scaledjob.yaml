@@ -1,0 +1,65 @@
+# One pod per try. KEDA starts a Job for each message waiting in the SQS queue (at most MAX_PARALLEL at once).
+# In the pod: fetch takes one message, the gym (MCP server) runs as a sidecar, the agent harness runs the try
+# against the vLLM server, then the verifier grades it and saves the trial to S3.
+# The pod runs in its own Nitro Sandbox (runtimeClassName isolated-sandbox): a small virtual machine per pod, built into
+# EKS Auto Mode from Kubernetes 1.36. All containers of the pod share that one sandbox. The pod is deleted after the try.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledJob
+metadata: {name: trial, namespace: rl-canvas}
+spec:
+  pollingInterval: 5
+  maxReplicaCount: MAX_PARALLEL
+  successfulJobsHistoryLimit: 5
+  failedJobsHistoryLimit: 20
+  scalingStrategy: {strategy: accurate}
+  triggers:
+    - type: aws-sqs-queue
+      authenticationRef: {name: keda-aws}
+      metadata: {queueURL: YOUR_QUEUE_URL, queueLength: "1", scaleOnInFlight: "false", awsRegion: YOUR_REGION}
+  jobTargetRef:
+    backoffLimit: 0
+    activeDeadlineSeconds: TRIAL_TIMEOUT
+    ttlSecondsAfterFinished: 300
+    template:
+      metadata: {labels: {app: trial}}
+      spec:
+        restartPolicy: Never
+        runtimeClassName: RUNTIME_CLASS
+        serviceAccountName: rl-trainer
+        nodeSelector: {eks.amazonaws.com/compute-type: auto}
+        initContainers:
+          - name: fetch
+            image: YOUR_REGISTRY/rl-canvas-runner:v1
+            command: ["python", "/app/fetch.py"]
+            env: [{name: QUEUE_URL, value: YOUR_QUEUE_URL}, {name: AWS_REGION, value: YOUR_REGION}, {name: AWS_DEFAULT_REGION, value: YOUR_REGION}]
+            volumeMounts: [{name: logs, mountPath: /logs}]
+            resources: {requests: {cpu: 50m, memory: 64Mi}}
+          - name: gym
+            image: YOUR_REGISTRY/rl-canvas-gym:v1
+            restartPolicy: Always
+            startupProbe:
+              exec: {command: ["python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), 1)"]}
+              periodSeconds: 1
+              failureThreshold: 60
+            volumeMounts: [{name: logs, mountPath: /logs}]
+            resources: {requests: {cpu: 250m, memory: 128Mi}}
+          - name: agent
+            image: YOUR_REGISTRY/rl-canvas-agent:v1
+            env: [{name: LLM_BASE_URL, value: "http://vllm-agent.rl-canvas.svc:8000/v1"}, {name: MAX_TURNS, value: "MAX_TURNS"}, {name: MAX_TOKENS, value: "512"}]
+            volumeMounts: [{name: logs, mountPath: /logs}]
+            resources: {requests: {cpu: "TRIAL_CPU", memory: 256Mi}}
+        containers:
+          - name: verifier
+            image: YOUR_REGISTRY/rl-canvas-runner:v1
+            command: ["python", "/app/verify.py"]
+            env: [{name: BUCKET, value: YOUR_BUCKET}, {name: QUEUE_URL, value: YOUR_QUEUE_URL}, {name: AWS_REGION, value: YOUR_REGION}, {name: AWS_DEFAULT_REGION, value: YOUR_REGION}]
+            volumeMounts: [{name: logs, mountPath: /logs}]
+            resources: {requests: {cpu: 50m, memory: 64Mi}}
+        volumes: [{name: logs, emptyDir: {}}]
+---
+# KEDA reads the queue length with its own identity (EKS Pod Identity on the keda-operator service account).
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata: {name: keda-aws, namespace: rl-canvas}
+spec:
+  podIdentity: {provider: aws, identityOwner: keda}

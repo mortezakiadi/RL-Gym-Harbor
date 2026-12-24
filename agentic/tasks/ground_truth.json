@@ -1,0 +1,5828 @@
+{
+"INC-4197": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4402": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4182": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4612": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4420": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4657": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4363": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4218": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4540": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4519": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4465": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4332": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4351": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4304": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4320": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4518": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4286": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4183": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4358": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4556": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4310": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4268": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4361": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4356": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4669": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4579": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4664": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4671": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4587": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4371": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4548": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4369": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4414": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4493": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4413": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4194": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4394": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4189": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4524": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4659": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4552": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4547": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4633": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4436": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4296": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4644": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4672": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4257": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4572": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4629": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4642": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4324": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4530": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4480": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4235": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4342": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4694": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4381": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4384": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4650": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4108": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4584": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4125": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4648": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4429": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4699": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4260": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4164": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4491": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4507": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4466": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4589": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4105": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4266": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4422": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4397": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4453": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4156": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4228": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4481": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4624": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4350": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4456": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4479": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4602": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4133": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4428": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4112": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4200": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4391": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4370": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4430": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4649": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4431": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4553": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4244": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4551": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4455": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4555": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4685": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4254": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4435": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4604": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4441": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4445": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4560": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4311": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4157": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4238": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4236": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4688": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4217": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4673": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4663": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4492": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4284": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4594": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4506": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4566": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4520": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4608": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4326": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4307": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4300": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4686": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4597": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4227": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4345": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4312": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4375": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4214": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4191": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4101": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4195": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4387": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4652": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4308": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4482": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4340": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4343": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4134": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4315": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4251": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4103": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4123": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4539": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4550": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4333": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4521": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4447": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4575": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4279": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4272": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4116": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4603": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4309": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4178": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4599": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4368": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4256": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4274": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4152": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4590": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4654": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4478": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4656": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4687": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4677": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4253": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4150": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4670": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4158": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4565": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4275": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4354": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4619": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4336": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4170": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4684": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4487": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4461": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4211": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4440": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4489": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4593": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4562": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4564": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4573": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4679": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4444": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4187": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4229": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4538": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4542": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4472": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4136": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4432": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4485": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4321": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4470": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4206": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4398": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4509": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4404": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4160": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4678": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4330": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4210": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4417": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4580": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4439": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4165": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4605": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4357": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4313": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4676": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4451": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4639": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4271": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4596": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4468": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4353": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4483": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4377": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4662": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4223": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4216": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4415": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4127": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4225": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4166": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4438": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4305": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4185": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4546": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4314": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4246": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4169": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4378": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4372": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4386": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4668": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4207": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4667": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4463": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4322": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4536": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4691": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4327": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4241": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4215": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4282": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4425": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4467": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4288": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4412": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4623": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4379": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4287": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4159": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4665": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4421": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4454": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4442": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4567": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4138": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4630": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4511": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4449": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4448": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4171": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4434": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4139": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4212": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4559": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4645": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4199": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4339": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4106": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4173": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4222": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4393": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4637": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4294": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4346": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4475": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4163": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4299": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4682": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4473": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4265": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4341": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4632": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4325": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4252": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4201": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4102": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4262": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4174": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4640": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4128": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4347": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4362": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4499": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4124": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4437": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4533": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4130": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4280": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4424": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4443": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4188": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4213": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4220": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4595": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4627": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4329": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4193": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4301": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4512": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4145": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4528": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4457": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4263": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4231": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4146": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4621": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4607": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4427": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4406": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4504": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4349": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4334": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4681": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4385": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4459": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4126": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4666": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4142": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4293": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4488": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4529": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4273": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4119": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4516": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4167": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4411": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4403": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4328": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4149": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4318": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4464": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4233": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4209": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4601": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4618": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4532": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4389": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4660": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4117": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4148": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4110": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4592": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4365": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4622": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4276": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4628": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4405": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4261": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4179": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4141": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4337": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4620": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4290": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4154": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4641": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4352": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4122": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4577": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4176": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4683": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4306": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4283": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4388": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4395": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4692": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4615": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4458": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4192": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4147": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4198": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4208": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4196": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4689": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4401": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4359": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4635": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4563": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4367": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4647": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4366": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4396": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4303": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4585": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4631": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4495": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4281": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4374": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4144": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4534": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4335": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4674": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4505": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4653": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4611": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4570": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4230": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4205": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4462": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4338": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4302": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4446": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4129": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4588": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4617": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4569": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4469": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4484": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4503": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4202": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4295": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4543": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4643": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4383": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4376": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4143": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4373": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4277": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4355": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4497": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4574": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4380": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4695": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4508": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4535": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4240": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4175": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4392": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4544": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4515": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4172": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4582": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4247": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4121": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4500": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4578": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4490": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4517": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4636": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4180": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4316": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4237": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4234": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4264": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4100": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4452": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4245": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4606": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4513": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4614": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4558": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4494": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4408": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4576": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4450": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4298": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4292": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4226": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4554": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4319": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4399": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4258": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4526": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4591": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4177": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4525": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4107": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4613": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4410": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4545": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4600": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4407": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4523": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4510": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4460": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4433": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4625": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4131": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4243": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4249": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4616": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4390": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4486": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4501": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4239": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4646": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4331": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4502": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4626": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4297": {
+"service": "catalog",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4344": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4527": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4267": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4471": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4219": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4638": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4270": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4581": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4549": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4476": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4423": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4161": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4598": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4269": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4419": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4418": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4498": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4181": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4655": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4162": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4111": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4132": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4153": {
+"service": "orders-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4360": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4571": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4610": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4400": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4186": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4248": {
+"service": "search",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4474": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4151": {
+"service": "users-db",
+"cause": "disk_full",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4291": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4561": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4348": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4382": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4118": {
+"service": "inventory",
+"cause": "memory_leak",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4658": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4232": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4651": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4323": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4190": {
+"service": "payments",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4224": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4109": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4104": {
+"service": "auth",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4537": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4115": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4255": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4697": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4583": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4698": {
+"service": "checkout",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4204": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4661": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4522": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4586": {
+"service": "search-index",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"search",
+"web-frontend"
+]
+},
+"INC-4259": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4496": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4114": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4168": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4557": {
+"service": "catalog",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4514": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4680": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4221": {
+"service": "catalog",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4696": {
+"service": "search",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4634": {
+"service": "checkout",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4609": {
+"service": "payments",
+"cause": "connection_pool_exhausted",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4155": {
+"service": "checkout",
+"cause": "cpu_throttling",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4541": {
+"service": "notification-worker",
+"cause": "connection_pool_exhausted",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4120": {
+"service": "orders-db",
+"cause": "disk_full",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"inventory",
+"notification-worker",
+"payments",
+"web-frontend"
+]
+},
+"INC-4426": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4135": {
+"service": "search",
+"cause": "bad_config_deploy",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"catalog",
+"web-frontend"
+]
+},
+"INC-4690": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4289": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4409": {
+"service": "payments",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4364": {
+"service": "auth",
+"cause": "cpu_throttling",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4675": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4416": {
+"service": "checkout",
+"cause": "memory_leak",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4242": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4477": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4113": {
+"service": "inventory",
+"cause": "expired_credentials",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4693": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4531": {
+"service": "redis-cache",
+"cause": "cache_out_of_memory",
+"alert_service": "catalog",
+"victims": [
+"api-gateway",
+"auth",
+"catalog",
+"checkout",
+"inventory",
+"notification-worker",
+"orders-db",
+"payments",
+"users-db",
+"web-frontend"
+]
+},
+"INC-4137": {
+"service": "inventory",
+"cause": "connection_pool_exhausted",
+"alert_service": "checkout",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4285": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4203": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+},
+"INC-4278": {
+"service": "notification-worker",
+"cause": "expired_certificate",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4568": {
+"service": "inventory",
+"cause": "bad_config_deploy",
+"alert_service": "api-gateway",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4140": {
+"service": "payments",
+"cause": "expired_certificate",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"checkout",
+"web-frontend"
+]
+},
+"INC-4317": {
+"service": "notification-worker",
+"cause": "expired_credentials",
+"alert_service": "notification-worker",
+"victims": []
+},
+"INC-4184": {
+"service": "users-db",
+"cause": "slow_query",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"auth",
+"web-frontend"
+]
+},
+"INC-4250": {
+"service": "auth",
+"cause": "expired_credentials",
+"alert_service": "web-frontend",
+"victims": [
+"api-gateway",
+"web-frontend"
+]
+}
+}

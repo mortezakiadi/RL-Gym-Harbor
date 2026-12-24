@@ -1,0 +1,13 @@
+# EKS Auto Mode cluster: AWS runs Karpenter, the NVIDIA device plugin, the Pod Identity agent,
+# CoreDNS and the VPC CNI for you. The built-in general-purpose and system pools carry the
+# small pods; the GPU NodePool in k8s/03-node-pools.yaml adds GPU nodes only when a job needs one.
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: CLUSTER_NAME
+  region: AWS_REGION
+  version: "K8S_VERSION"
+  tags: { created-by: rl-post-training-canvas }
+autoModeConfig:
+  enabled: true
+  nodePools: [general-purpose, system]

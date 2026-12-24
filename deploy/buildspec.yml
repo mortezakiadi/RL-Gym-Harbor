@@ -1,0 +1,12 @@
+# AWS CodeBuild: build the gym, agent harness and runner images from agentic/ and push them to Amazon ECR.
+version: 0.2
+phases:
+  pre_build:
+    commands:
+      - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $REGISTRY
+  build:
+    commands:
+      - for i in gym agent runner; do docker build -t $REGISTRY/rl-canvas-$i:$IMAGE_TAG -f agentic/$i/Dockerfile . || exit 1; done
+  post_build:
+    commands:
+      - for i in gym agent runner; do docker push $REGISTRY/rl-canvas-$i:$IMAGE_TAG || exit 1; done

@@ -1,0 +1,32 @@
+[
+ {
+  "name": "Blame the alerting service",
+  "kind": "program",
+  "mean_outcome": 0.0,
+  "n": 40
+ },
+ {
+  "name": "Blame the service with the most error lines",
+  "kind": "program",
+  "mean_outcome": 0.0,
+  "n": 40
+ },
+ {
+  "name": "Blame the latest deploy",
+  "kind": "program",
+  "mean_outcome": 0.065,
+  "n": 40
+ },
+ {
+  "name": "Follow the anomalies down the dependencies (no fault knowledge)",
+  "kind": "program",
+  "mean_outcome": 0.365,
+  "n": 40
+ },
+ {
+  "name": "Hand-written rules that know all nine fault signatures",
+  "kind": "program",
+  "mean_outcome": 0.875,
+  "n": 40
+ }
+]

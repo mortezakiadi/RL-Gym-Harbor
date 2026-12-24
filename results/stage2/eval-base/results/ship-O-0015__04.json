@@ -1,1 +1,0 @@
-{"reward": 0.0, "reason": "order was never shipped", "looked_up_first": false, "tool_calls": ["ship", "ship"], "stop_reason": "model_stopped", "parse_error": false, "turns": 3, "suite": "eval-base", "task_id": "ship-O-0015", "trial": 4, "model": "Qwen/Qwen2.5-0.5B-Instruct", "policy_version": 0, "group": "ship-O-0015", "pod": "trial-g2s9s-f4z9x"}

@@ -1,0 +1,11 @@
+{
+ "label": "before",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "tries": 80,
+ "mean_outcome": 0.11000000000000001,
+ "success_rate": 0.05,
+ "evidence_first": 0.1875,
+ "tool_calls_per_run": 5.0875,
+ "parse_errors": 0.0,
+ "rule_breaks_per_run": 0.425
+}

@@ -1,0 +1,50 @@
+# The vLLM server the agents call, with runtime LoRA loading: after every GRPO step the trainer uploads
+# the new adapter to S3 and the sync sidecar loads it as model "policy-vNNNN".
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: vllm-agent, namespace: rl-canvas, labels: {app: vllm-agent}}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: vllm-agent}}
+  template:
+    metadata: {labels: {app: vllm-agent}}
+    spec:
+      enableServiceLinks: false
+      serviceAccountName: rl-trainer
+      nodeSelector: {eks.amazonaws.com/compute-type: auto, eks.amazonaws.com/instance-family: GPU_FAMILY}
+      tolerations: [{key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}]
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.35.0
+          args: ["--model=AGENT_MODEL", "--dtype=half", "--max-model-len=16384", "--gpu-memory-utilization=0.85",
+                 "--enable-auto-tool-choice", "--tool-call-parser=hermes", "--enable-lora", "--max-lora-rank=16",
+                 "--max-loras=2", "--port=8000"]
+          env:
+            - {name: HF_HOME, value: /cache/hf}
+            - {name: VLLM_ALLOW_RUNTIME_LORA_UPDATING, value: "True"}
+          ports: [{name: http, containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 5, failureThreshold: 240}
+          resources: {limits: {nvidia.com/gpu: 1}, requests: {cpu: "2", memory: 20Gi}}
+          volumeMounts: [{name: cache, mountPath: /cache}, {name: shm, mountPath: /dev/shm}, {name: adapters, mountPath: /adapters}]
+        - name: sync
+          image: YOUR_REGISTRY/rl-canvas-runner:v1
+          command: ["python", "/app/vllm_sync.py"]
+          env: [{name: BUCKET, value: YOUR_BUCKET}, {name: AWS_REGION, value: YOUR_REGION}, {name: AWS_DEFAULT_REGION, value: YOUR_REGION}]
+          ports: [{name: sync, containerPort: 8001}]
+          resources: {requests: {cpu: 100m, memory: 128Mi}}
+          volumeMounts: [{name: adapters, mountPath: /adapters}]
+      volumes:
+        - {name: cache, emptyDir: {}}
+        - {name: shm, emptyDir: {medium: Memory, sizeLimit: 2Gi}}
+        - {name: adapters, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: vllm-agent, namespace: rl-canvas}
+spec: {selector: {app: vllm-agent}, ports: [{name: http, port: 8000, targetPort: 8000}]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: vllm-agent-sync, namespace: rl-canvas}
+spec: {selector: {app: vllm-agent}, ports: [{name: sync, port: 8001, targetPort: 8001}]}

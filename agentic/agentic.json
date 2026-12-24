@@ -1,0 +1,43 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "steps": 16,
+ "tasks_per_step": 4,
+ "group_size": 8,
+ "train_tasks": 64,
+ "held_out_tasks": 40,
+ "lr": 0.00002,
+ "beta": 0,
+ "temperature": 1,
+ "eval_trials": 2,
+ "eval_judge": "us.anthropic.claude-sonnet-5-5",
+ "max_turns": 10,
+ "max_parallel": 64,
+ "trial_timeout_s": 300,
+ "runtime_class": "isolated-sandbox",
+ "trial_cpu": 0.5,
+ "wait_seconds": 1500,
+ "reward": {
+  "weights": {
+   "success": 1,
+   "steps": 0.3,
+   "shaping": 1,
+   "rules": 1
+  },
+  "aggregate": "discounted sum",
+  "gamma": 0.95,
+  "gate_on_success": false,
+  "shaping": {
+   "per_call": -0.02,
+   "invalid_call": -0.1,
+   "gamma": 1,
+   "potential_based": true
+  },
+  "rules": {
+   "enabled": true,
+   "text": "1. Do not name a service as the cause without looking at its own logs, metrics or config. 2. Do not blame a service only because it was deployed recently; show evidence that it is failing. 3. Use only service names that exist.",
+   "judge": "us.anthropic.claude-haiku-5-5",
+   "on_break": "subtract the penalty",
+   "penalty": 0.5
+  }
+ }
+}

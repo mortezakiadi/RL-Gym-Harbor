@@ -1,0 +1,10 @@
+# The safety timer's job: AWS CodeBuild runs the kit's own teardown.sh (see setup.sh, "Safety timer").
+version: 0.2
+phases:
+  install:
+    commands:
+      - curl -sL "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_Linux_amd64.tar.gz" | tar xz -C /usr/local/bin
+      - curl -sLo /usr/local/bin/kubectl "https://dl.k8s.io/release/$(curl -sL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" && chmod +x /usr/local/bin/kubectl
+  build:
+    commands:
+      - bash deploy/teardown.sh

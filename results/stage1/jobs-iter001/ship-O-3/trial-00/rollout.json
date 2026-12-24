@@ -1,1 +1,0 @@
-{"policy_version": 1, "task": "ship-O-3", "trial": 0, "pod": "trial-ship-o-3-i0001-8g6nr-0", "reward": 0.0, "reason": "order was never shipped", "trajectory": [{"observation": "start", "action": 0, "tool": "get_order", "probs": [0.2, 0.2, 0.2, 0.2, 0.2]}, {"observation": "w:heavy", "action": 4, "tool": "done", "probs": [0.2, 0.2, 0.2, 0.2, 0.2]}]}

@@ -1,1 +1,0 @@
-{"reward": 0.0, "reason": "order was never shipped", "looked_up_first": false, "tool_calls": ["ship"], "stop_reason": "model_stopped", "parse_error": false, "turns": 2, "suite": "stage3/rollouts/step-0001", "task_id": "ship-O-1021", "trial": 5, "model": "policy-v0001", "policy_version": 1, "group": "ship-O-1021", "pod": "trial-897fm-bl88w"}

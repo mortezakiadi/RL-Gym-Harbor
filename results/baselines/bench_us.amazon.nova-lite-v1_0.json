@@ -1,0 +1,788 @@
+[
+ {
+  "task": "INC-4197",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was checkout: memory_leak",
+  "tool_calls": [
+   "recent_deploys",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "memory_leak",
+   "evidence": "Metrics show a spike in error rate and latency, along with increased memory usage."
+  }
+ },
+ {
+  "task": "INC-4402",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was search: cpu_throttling",
+  "tool_calls": [
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "Multiple upstream connect errors and timeouts leading to high latencies in the api-gateway"
+  }
+ },
+ {
+  "task": "INC-4182",
+  "reward": 0.0,
+  "reason": "blamed web-frontend, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "web-frontend",
+   "cause": "bad_config_deploy",
+   "evidence": "Incident symptoms of high error rate and latency started around the time of a deploy to the 'auth' service, suggesting an indirect impact or correlation. The configuration of 'web-frontend' does not show recent changes but may have been affected by a bad configuration deploy."
+  }
+ },
+ {
+  "task": "INC-4657",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was users-db: disk_full",
+  "tool_calls": [
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "There were several 503 errors in the logs with the message 'upstream connect error or disconnect/reset before headers'. This indicates that the API gateway was unable to connect to an upstream service or that the connection was reset before headers could be sent."
+  }
+ },
+ {
+  "task": "INC-4363",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "get_metrics",
+   "recent_deploys",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "Checkout service logs show multiple out-of-memory errors at the time of the incident."
+  }
+ },
+ {
+  "task": "INC-4556",
+  "reward": 0.4,
+  "reason": "right service (checkout) but wrong cause: said connection_pool_exhausted, it was memory_leak",
+  "tool_calls": [
+   "recent_deploys",
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "connection_pool_exhausted",
+   "evidence": "api-gateway received multiple 503 and 504 errors, indicating upstream connection issues and timeouts"
+  }
+ },
+ {
+  "task": "INC-4268",
+  "reward": 0.0,
+  "reason": "blamed web-frontend, which only suffered from the fault; the cause was checkout: memory_leak",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "web-frontend",
+   "cause": "connection_pool_exhausted",
+   "evidence": "High latency and CPU usage with no direct log entries indicating a connection pool issue."
+  }
+ },
+ {
+  "task": "INC-4356",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was auth: expired_credentials",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "bad_config_deploy",
+   "evidence": "Recent deployment introduced a change that causes upstream services to not respond within the timeout window."
+  }
+ },
+ {
+  "task": "INC-4671",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was search: cpu_throttling",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "The metrics show a spike in error rate and latency, and the logs show errors related to upstream connections and timeouts."
+  }
+ },
+ {
+  "task": "INC-4547",
+  "reward": 0.0,
+  "reason": "blamed catalog, which only suffered from the fault; the cause was search: cpu_throttling",
+  "tool_calls": [
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "catalog",
+   "cause": "connection_pool_exhausted",
+   "evidence": "catalog logs indicate intermittent timeouts and connection pool exhaustion when calling the search service"
+  }
+ },
+ {
+  "task": "INC-4633",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_config"
+  ],
+  "evidence_first": false,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4629",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was auth: expired_credentials",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "bad_config_deploy",
+   "evidence": "Spike in latency right after deploy of new version of 'api-gateway' that bumped logging library."
+  }
+ },
+ {
+  "task": "INC-4480",
+  "reward": 0.0,
+  "reason": "blamed catalog, which only suffered from the fault; the cause was search: cpu_throttling",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "recent_deploys",
+   "list_services",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "catalog",
+   "cause": "cpu_throttling",
+   "evidence": "Catalog service was hitting its CPU limit, as indicated by the CPU throttling percentage and the sharp increase in latency and error rate in the metrics."
+  }
+ },
+ {
+  "task": "INC-4342",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "The checkout service's metrics show that it's using 3.4GB of memory, which may be a memory leak."
+  }
+ },
+ {
+  "task": "INC-4589",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "recent_deploys",
+   "list_services",
+   "get_config",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "Logs show multiple 503 errors for /api/catalog, catalog service metrics show increasing error rate and high latency."
+  }
+ },
+ {
+  "task": "INC-4624",
+  "reward": 0.0,
+  "reason": "blamed catalog, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_metrics",
+   "recent_deploys",
+   "search_logs",
+   "recent_deploys",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "catalog",
+   "cause": "bad_config_deploy",
+   "evidence": "The SEARCH_URL in the catalog service configuration is incorrect, causing it to be unable to connect to the search service."
+  }
+ },
+ {
+  "task": "INC-4428",
+  "reward": 0.0,
+  "reason": "blamed catalog, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "catalog",
+   "cause": "connection_pool_exhausted",
+   "evidence": "Logs and metrics show significant latency and errors when accessing the catalog service."
+  }
+ },
+ {
+  "task": "INC-4112",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: expired_credentials)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "expired_credentials",
+   "evidence": "Logs show failed authentication attempts to users-db; \"password authentication failed for user \\\"auth\\\" (host users-db)\""
+  }
+ },
+ {
+  "task": "INC-4244",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "search_logs",
+   "get_metrics",
+   "list_services",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "api-gateway logs show upstream connection errors and request timeouts for multiple services"
+  }
+ },
+ {
+  "task": "INC-4551",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was search: cpu_throttling",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "Log entries indicate 'upstream connect error or disconnect/reset before headers' and high error rates that coincide with a recent deploy"
+  }
+ },
+ {
+  "task": "INC-4238",
+  "reward": 0.4,
+  "reason": "right service (search) but wrong cause: said bad_config_deploy, it was cpu_throttling",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search",
+   "cause": "bad_config_deploy",
+   "evidence": "The search service was recently deployed at 12:51 UTC, which might have caused the latency issues in the catalog service."
+  }
+ },
+ {
+  "task": "INC-4673",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "recent_deploys",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "checkout service logs show out-of-memory errors and its CPU and memory metrics are through the roof, checkout service ran out of memory before API gateway started routing requests to it, and API gateway service deployed at 14:09 UTC"
+  }
+ },
+ {
+  "task": "INC-4594",
+  "reward": 0.0,
+  "reason": "blamed web-frontend, which only suffered from the fault; the cause was inventory: expired_credentials",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "web-frontend",
+   "cause": "connection_pool_exhausted",
+   "evidence": "Connection pool errors in the logs and high latency"
+  }
+ },
+ {
+  "task": "INC-4520",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: bad_config_deploy)",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "list_services",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "search_logs",
+   "get_config",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "bad_config_deploy",
+   "evidence": "The issue occurred shortly after a deployment that changed the configuration format, including the introduction of a new session signing key ID."
+  }
+ },
+ {
+  "task": "INC-4597",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was auth: expired_credentials",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "bad_config_deploy",
+   "evidence": "api-gateway deployment just before the incident and 'dependency api-gateway unavailable' log entry"
+  }
+ },
+ {
+  "task": "INC-4345",
+  "reward": 0.0,
+  "reason": "blamed web-frontend, which only suffered from the fault; the cause was auth: expired_credentials",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "web-frontend",
+   "cause": "slow_query",
+   "evidence": "Error rate spike coincides with a significant spike in p99 latency."
+  }
+ },
+ {
+  "task": "INC-4214",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was users-db: disk_full",
+  "tool_calls": [
+   "search_logs",
+   "recent_deploys",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "memory_leak",
+   "evidence": "Sudden spike in latency p99 to 2018 ms and a high error rate starting from 12:23 UTC."
+  }
+ },
+ {
+  "task": "INC-4652",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "get_metrics",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "disk usage exceeded flood-stage watermark in logs"
+  }
+ },
+ {
+  "task": "INC-4315",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was search: cpu_throttling",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "Logs show multiple call failures due to timeouts or 500 errors to api-gateway, coinciding with the latency spike in web-frontend"
+  }
+ },
+ {
+  "task": "INC-4251",
+  "reward": 0.0,
+  "reason": "blamed web-frontend, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "web-frontend",
+   "cause": "memory_leak",
+   "evidence": "High error rate and latency spikes in the metrics, coinciding with a deployment of the 'catalog' service that involved rotating its own TLS certificate."
+  }
+ },
+ {
+  "task": "INC-4368",
+  "reward": 0.4,
+  "reason": "right service (search) but wrong cause: said cache_out_of_memory, it was memory_leak",
+  "tool_calls": [
+   "list_services",
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cache_out_of_memory",
+   "evidence": "Search service ran out of memory. Calls to it started failing at the same time as the spike in api-gateway p99 latency."
+  }
+ },
+ {
+  "task": "INC-4152",
+  "reward": 0.0,
+  "reason": "blamed search, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "list_services",
+   "search_logs",
+   "recent_deploys",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search",
+   "cause": "slow_query",
+   "evidence": "spikes in error rates and latency at 16:39 UTC"
+  }
+ },
+ {
+  "task": "INC-4656",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was checkout: memory_leak",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "503 errors indicating upstream connection issues with `api-gateway`, coinciding with a deployment of the `checkout` service"
+  }
+ },
+ {
+  "task": "INC-4253",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Missed health check responses (liveness probe deadline exceeded) during high CPU throttling, coinciding with api-gateway connection issues."
+  }
+ },
+ {
+  "task": "INC-4158",
+  "reward": 0.4,
+  "reason": "right service (search) but wrong cause: said slow_query, it was cpu_throttling",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search",
+   "cause": "slow_query",
+   "evidence": "catalog: p99 latency above 1000 ms for 10 minutes (now 2358 ms), catalog error rate spiked at 10:35, catalog logs multiple errors of 'call to search failed: timeout after 3000ms'"
+  }
+ },
+ {
+  "task": "INC-4354",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was search: cpu_throttling",
+  "tool_calls": [
+   "recent_deploys",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "Error rate spiked as shown in metrics; logs show failed requests to api-gateway; circuit breaker is open"
+  }
+ },
+ {
+  "task": "INC-4487",
+  "reward": 0.0,
+  "reason": "blamed web-frontend, which only suffered from the fault; the cause was checkout: memory_leak",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "web-frontend",
+   "cause": "slow_query",
+   "evidence": "High P99 latency and error rates indicate potential slow query issues."
+  }
+ },
+ {
+  "task": "INC-4461",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was search: cpu_throttling",
+  "tool_calls": [
+   "get_metrics",
+   "recent_deploys",
+   "get_config",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "Logs show multiple '503 UF upstream connect error' errors from the 'api-gateway', indicating issues with upstream services."
+  }
+ },
+ {
+  "task": "INC-4593",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was auth: expired_credentials",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "memory_leak",
+   "evidence": "CPU utilization spikes at the same time as the p99 latency spikes, but no resource limit changes were made"
+  }
+ },
+ {
+  "task": "INC-4229",
+  "reward": 0.0,
+  "reason": "blamed catalog, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "catalog",
+   "cause": "connection_pool_exhausted",
+   "evidence": "catalog service log contains multiple errors due to unavailability of the search service"
+  }
+ }
+]

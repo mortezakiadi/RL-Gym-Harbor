@@ -1,0 +1,803 @@
+[
+ {
+  "task": "INC-4197",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "list_services",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "Checkout service logs show multiple 'Out of memory' and 'MemoryError' exceptions. Its memory usage peaks to 849 MB, surpassing its 1Gi limit, and latency increases sharply during error spikes, indicating a memory leak."
+  }
+ },
+ {
+  "task": "INC-4402",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "The search service experienced significant CPU throttling with peaks up to 75% and liveness probe failures around the time of the incident. Recent deploy reduced CPU limits drastically from previous allocations."
+  }
+ },
+ {
+  "task": "INC-4182",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics"
+  ],
+  "evidence_first": false,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4657",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "recent_deploys",
+   "get_config",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs"
+  ],
+  "evidence_first": true,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4363",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics"
+  ],
+  "evidence_first": true,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4556",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "The checkout service has had multiple \"out of memory\" errors as reported in the logs, and its memory usage spikes significantly over time, reaching up to 891 MB (exceeding its 1 GiB limit)."
+  }
+ },
+ {
+  "task": "INC-4268",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics"
+  ],
+  "evidence_first": true,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4356",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was auth: expired_credentials",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "cpu_throttling",
+   "evidence": "The metrics show a gradual increase (from 25%) with peaks at 36% error rate and 907 ms latency, indicating the API gateway's CPU utilization has reached its limit in the last hour, causing latency and throttling."
+  }
+ },
+ {
+  "task": "INC-4671",
+  "reward": 0.4,
+  "reason": "right service (search) but wrong cause: said expired_credentials, it was cpu_throttling",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "expired_credentials",
+   "evidence": "search has a high CPU throttling percentage with spikes up to 100% and its own 503 errors are not directly seen, suggesting an external issue like credentials for dependencies are expired"
+  }
+ },
+ {
+  "task": "INC-4547",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "The search service logs show a warning about a slow health check (2.8s) and the CPU limits are set to 250m, which may be insufficient given the error rate and latency increases in the catalog service."
+  }
+ },
+ {
+  "task": "INC-4633",
+  "reward": 0.4,
+  "reason": "right service (search) but wrong cause: said cache_out_of_memory, it was memory_leak",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cache_out_of_memory",
+   "evidence": "The 'search' service is encountering multiple 'OutOfMemoryError: Java heap space' errors in logs, indicating the service has run out of memory. This is supported by memory metrics showing significant increases to 3828 MB, and the 'catalog' service is failing due to calls to 'search' being unavailable or timing out."
+  }
+ },
+ {
+  "task": "INC-4629",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: expired_credentials)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "expired_credentials",
+   "evidence": "Auth service is failing to connect to users-db with authentication errors, and the DB_PASSWORD_SECRET was rotated recently but not updated in the auth service."
+  }
+ },
+ {
+  "task": "INC-4480",
+  "reward": 0.4,
+  "reason": "right service (search) but wrong cause: said connection_pool_exhausted, it was cpu_throttling",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "list_services",
+   "get_metrics",
+   "recent_deploys",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "connection_pool_exhausted",
+   "evidence": "The 'search' service has high latency and increasing error rates since a deploy that reduced CPU limits significantly. This caused the catalog (depending on search) to fail with 503 errors as pool connections timed out."
+  }
+ },
+ {
+  "task": "INC-4342",
+  "reward": 1.0,
+  "reason": "right service and cause (checkout: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "memory_leak",
+   "evidence": "The checkout service has a significant increase in memory usage, leading to out-of-memory errors and high CPU percentage. This is causing service disruptions and errors in the API gateway. The logs show multiple instances of 'runtime: out of memory' and 'Java heap space' errors."
+  }
+ },
+ {
+  "task": "INC-4589",
+  "reward": 0.0,
+  "reason": "blamed search, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search",
+   "cause": "slow_query",
+   "evidence": "The catalog service reports failures when calling the search service, indicating that the issue originates with the search service. The high latency and increasing error rates in the catalog's logs correlate with the catalog's upstream failures and circuit breaker opening."
+  }
+ },
+ {
+  "task": "INC-4624",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "The search-index service's disk usage has reached 97% and is remaining high, which is causing service unavailability and subsequent failures in upstream services like search, catalog, and api-gateway."
+  }
+ },
+ {
+  "task": "INC-4428",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics"
+  ],
+  "evidence_first": true,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4112",
+  "reward": 0.0,
+  "reason": "blamed web-frontend, which only suffered from the fault; the cause was auth: expired_credentials",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "web-frontend",
+   "cause": "slow_query",
+   "evidence": "The web-frontend service has a sharply increased error rate (17%) and high p99 latency (~2383ms) with no corresponding restarts or direct errors in logs, indicating it is suffering from slow queries, likely from dependent services like the API gateway or PostgreSQL."
+  }
+ },
+ {
+  "task": "INC-4244",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "The api-gateway has a high error rate (up to 33%) and very high p99 latency (up to 2889 ms) during the incident. Its logs show numerous \"upstream connect error\" messages when calling the catalog service, indicating that the connection pool is exhausted. The catalog service also shows increased latency but no signs of being overloaded or out of memory, suggesting it is not the initial point of failure. Since the api-gateway cannot establish connections to its dependencies, it is the service at fault with a connection pool exhaustion issue."
+  }
+ },
+ {
+  "task": "INC-4551",
+  "reward": 0.4,
+  "reason": "right service (search) but wrong cause: said bad_config_deploy, it was cpu_throttling",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search",
+   "cause": "bad_config_deploy",
+   "evidence": "The search service was recently deployed with a significant reduction in CPU limits from 2000m to 300m, likely causing performance degradation impacting the search-dependent API gateway and causing a spike in errors."
+  }
+ },
+ {
+  "task": "INC-4238",
+  "reward": 0.4,
+  "reason": "right service (search) but wrong cause: said disk_full, it was cpu_throttling",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "disk_full",
+   "evidence": "The search service is experiencing frequent 'liveness probe deadline exceeded' errors, likely caused by disk full issues affecting the Hikari connection pool and service availability."
+  }
+ },
+ {
+  "task": "INC-4673",
+  "reward": 0.4,
+  "reason": "right service (checkout) but wrong cause: said connection_pool_exhausted, it was memory_leak",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "connection_pool_exhausted",
+   "evidence": "High error rate in api-gateway pointing to upstream checkout service; logs show upstream connect errors. The checkout service was recently deployed with no changes to DB pool max which remains at 50, suggesting exhausted connections."
+  }
+ },
+ {
+  "task": "INC-4594",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_config",
+   "get_metrics"
+  ],
+  "evidence_first": false,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4520",
+  "reward": 0.4,
+  "reason": "right service (auth) but wrong cause: said expired_credentials, it was bad_config_deploy",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "expired_credentials",
+   "evidence": "The auth service recently deployed at 17:50 UTC, which included a new SESSION_SIGNING_KEY_ID 'key-2026-10'. The expired credentials likely caused authentication failures, leading to increased errors in the api-gateway upstream calls to auth endpoints."
+  }
+ },
+ {
+  "task": "INC-4597",
+  "reward": 1.0,
+  "reason": "right service and cause (auth: expired_credentials)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "recent_deploys",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "auth",
+   "cause": "expired_credentials",
+   "evidence": "The auth service is unable to connect to the users-db due to repeated authentication failures, as seen in its logs, which likely stems from recently expired credentials."
+  }
+ },
+ {
+  "task": "INC-4345",
+  "reward": 0.0,
+  "reason": "blamed search; the cause was auth: expired_credentials",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search",
+   "cause": "expired_certificate",
+   "evidence": "The error rate of the 'web-frontend' service spiked after a deployment on the 'search' service, which is handling TLS certificate rotation. No log errors suggest an issue in 'search' or 'web-frontend', but the timing of the deployment and the alert indicates a certificate-related incident."
+  }
+ },
+ {
+  "task": "INC-4214",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_metrics"
+  ],
+  "evidence_first": true,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4652",
+  "reward": 0.4,
+  "reason": "right service (search-index) but wrong cause: said slow_query, it was disk_full",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "recent_deploys",
+   "get_config",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "slow_query",
+   "evidence": "The search-index service experienced high latency (up to 2006 ms) in its p99 metrics, leading to increased latencies in the search and eventually, the web-frontend service. This indicates slow query processing from the search-index service."
+  }
+ },
+ {
+  "task": "INC-4315",
+  "reward": 0.0,
+  "reason": "no diagnosis was submitted",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "get_metrics"
+  ],
+  "evidence_first": true,
+  "diagnosis": null
+ },
+ {
+  "task": "INC-4251",
+  "reward": 0.0,
+  "reason": "blamed search, which only suffered from the fault; the cause was search-index: disk_full",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "High error rates (5-6%) and increased latency in the search service correlate with the failure observed in the web-frontend and api-gateway. Additionally, the web-frontend logs indicate errors related to search unavailability."
+  }
+ },
+ {
+  "task": "INC-4368",
+  "reward": 1.0,
+  "reason": "right service and cause (search: memory_leak)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "search_logs",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "memory_leak",
+   "evidence": "The search service experienced out-of-memory errors and restarts during the incident period, correlating with increased latency and errors in dependent services like the API gateway and catalog."
+  }
+ },
+ {
+  "task": "INC-4152",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "recent_deploys",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "The search-index service's disk usage metrics show that it reached 96% capacity during the incident, which coincides with the increase in errors reported by the catalog and search services."
+  }
+ },
+ {
+  "task": "INC-4656",
+  "reward": 0.4,
+  "reason": "right service (checkout) but wrong cause: said cpu_throttling, it was memory_leak",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "cpu_throttling",
+   "evidence": "The checkout service's CPU throttling percentage has consistently been above 1.5% in the last hour, with a peak of 3.3%, and latency has increased significantly."
+  }
+ },
+ {
+  "task": "INC-4253",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "The search service is experiencing high CPU throttling (up to 89%) and has a CPU limit of 300m with 4 replicas which may be insufficient for handling the load."
+  }
+ },
+ {
+  "task": "INC-4158",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "The search service shows increasing latency and p99 latency reaching 2669 ms. Additionally, there's a significant increase in CPU throttling percentage, peaking at 122% during error periods, which points to CPU constraints as the root cause."
+  }
+ },
+ {
+  "task": "INC-4354",
+  "reward": 0.4,
+  "reason": "right service (search) but wrong cause: said disk_full, it was cpu_throttling",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "search",
+   "cause": "disk_full",
+   "evidence": "The error rate of the web-frontend service spiked after a recent deploy on the search service, and the search service's metrics show disk usage issues."
+  }
+ },
+ {
+  "task": "INC-4487",
+  "reward": 0.4,
+  "reason": "right service (checkout) but wrong cause: said slow_query, it was memory_leak",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "recent_deploys",
+   "get_config",
+   "search_logs",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "checkout",
+   "cause": "slow_query",
+   "evidence": "API gateway logs show multiple requests to /api/checkout failing with 503 and 504 errors, likely due to slow query processing in the checkout service impacting latency."
+  }
+ },
+ {
+  "task": "INC-4461",
+  "reward": 1.0,
+  "reason": "right service and cause (search: cpu_throttling)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search",
+   "cause": "cpu_throttling",
+   "evidence": "Search service is experiencing high CPU throttling percentages (up to 107% on a 5-minute bucket) and latency up to 1502 ms. The logs highlight errors like 'liveness probe deadline exceeded', indicating high throttling is affecting availability.\n"
+  }
+ },
+ {
+  "task": "INC-4593",
+  "reward": 0.0,
+  "reason": "blamed api-gateway, which only suffered from the fault; the cause was auth: expired_credentials",
+  "tool_calls": [
+   "get_metrics",
+   "search_logs",
+   "recent_deploys",
+   "get_config",
+   "submit_diagnosis"
+  ],
+  "evidence_first": false,
+  "diagnosis": {
+   "service": "api-gateway",
+   "cause": "connection_pool_exhausted",
+   "evidence": "High latency and multiple 503 errors in logs suggest upstream connection issues. Recent deploys of checkout service (TLS certificate rotation) may not be directly related to the api-gateway error, and there isn't evidence of new bad config or deployments that caused the root issue."
+  }
+ },
+ {
+  "task": "INC-4229",
+  "reward": 1.0,
+  "reason": "right service and cause (search-index: disk_full)",
+  "tool_calls": [
+   "list_services",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "search_logs",
+   "get_metrics",
+   "submit_diagnosis"
+  ],
+  "evidence_first": true,
+  "diagnosis": {
+   "service": "search-index",
+   "cause": "disk_full",
+   "evidence": "The disk usage of the search-index service has reached 98% and the error rate has increased significantly, leading to high latency and failures in the catalog service depending on search-index."
+  }
+ }
+]
