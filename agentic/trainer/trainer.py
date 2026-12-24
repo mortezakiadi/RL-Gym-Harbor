@@ -120,35 +120,13 @@ def per_turn_rows(traj, result=None):
             phi = t["phi"]
             rows.append({"step": float(t["step"]), "shaping": shaping})
         return rows or [{"step": 0.0, "shaping": 0.0}]
-    sh, rows, phi, looked, shipped, seen = RW["shaping"], [], 0.0, False, False, set()
+    # A grader that does not write turn_scores: no step points, and shaping from the calls alone.
+    rows = []
     for t in traj["turns"]:
-        step, shaping = 0.0, 0.0
-        for c in t["tool_calls"]:
-            key = c["name"] + c["arguments"]
-            failed = '"error"' in c["result"]
-            # Step Scorer, rules in code for the built-in shipping gym
-            if c["name"] == "get_order" and not shipped and not failed:
-                step += 1.0 if not looked else 0.0
-                looked = True
-            if c["name"] == "ship" and not looked:
-                step -= 1.0                       # shipped without reading the weight
-            if key in seen:
-                step -= 0.5                       # the same call again
-            seen.add(key)
-            # Reward Shaping
-            shaping += sh["per_call"] + (sh["invalid_call"] if failed else 0.0)
-            new_phi = phi
-            if c["name"] == "get_order" and not failed:
-                new_phi = max(phi, 0.5)
-            if c["name"] == "ship" and not failed and '"shipped"' in c["result"]:
-                new_phi, shipped = 1.0, True
-            if sh["potential_based"]:
-                shaping += sh["gamma"] * new_phi - phi
-            phi = new_phi
-        rows.append({"step": step, "shaping": shaping})
+        calls = t["tool_calls"]
+        failed = sum(1 for c in calls if c["result"].lstrip().startswith('{"error"') or c["result"].lstrip().startswith('{\n  "error"'))
+        rows.append({"step": 0.0, "shaping": sh["per_call"] * len(calls) + sh["invalid_call"] * failed})
     return rows or [{"step": 0.0, "shaping": 0.0}]
-
-
 def aggregate(values, how, gamma):
     if how == "outcome only":
         return 0.0
@@ -297,7 +275,7 @@ def grpo_step(results, step):
 
 
 def first_flag(r):
-    """Did the agent look at the right evidence before answering? (the shipping gym called it looked_up_first)"""
+    """Did the agent look at the right evidence before answering?"""
     return bool(r.get("evidence_first", r.get("looked_up_first", False)))
 def evaluate(label, version):
     name = publish(version)[0] if version else MODEL
