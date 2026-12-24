@@ -29,7 +29,7 @@ What this shows, plainly:
 
 ## Why this needs reinforcement learning
 
-An earlier version of this repository trained a shipping agent: look up an order's weight, then pick the cheapest carrier. A short program solves that task exactly, so it did not show why anyone would pay for RL. It was replaced by this incident task, chosen so that the cheaper options do not solve it:
+The task was chosen so that the cheaper options do not solve it:
 
 - **The right steps cannot be written down.** Each incident needs a different path: follow the dependencies down from the alerting service, check what changed, and tell the cause from its victims. So there are no example investigations to fine-tune on.
 - **The answer can be checked.** Each incident is generated with a planted fault, so a grader knows the right service and cause and can score every try without a person labelling anything.
@@ -77,7 +77,7 @@ The logical design document works three real tries out by hand, and each result 
 - **The cluster:** EKS Auto Mode with Kubernetes 1.36 in us-west-2. Auto Mode starts machines when pods wait and removes them when they are empty.
 - **GPU machines:** two g6e machines, one NVIDIA L40S each. One runs the vLLM server that answers the agents. The other runs the GRPO trainer, which updates a LoRA adapter and sends it to vLLM after every step. The GPU node pool is limited to the two smallest sizes, because Auto Mode otherwise picked a machine four times dearer with the same GPU.
 - **The tries:** each try is one message on an Amazon SQS queue. KEDA starts one pod per message. The pod holds four containers: fetch, the gym, the agent harness and the grader.
-- **Isolation:** each try pod runs with `runtimeClassName: isolated-sandbox`, so EKS Auto Mode gives it its own Nitro Sandbox, a Firecracker microVM with its own kernel. All four containers share that one sandbox. Nitro Sandboxes cost nothing extra. EKS Auto Mode cannot run gVisor, which an earlier version used.
+- **Isolation:** each try pod runs with `runtimeClassName: isolated-sandbox`, so EKS Auto Mode gives it its own Nitro Sandbox, a Firecracker microVM with its own kernel. All four containers share that one sandbox. Nitro Sandboxes cost nothing extra. EKS Auto Mode cannot run gVisor, so Nitro Sandboxes are the isolation it offers.
 - **Permissions:** the pods get AWS credentials through EKS Pod Identity. No key is stored anywhere.
 - **Data:** everything that must outlive a pod goes to one S3 bucket: adapters, trials, scores and results.
 
@@ -100,7 +100,7 @@ Each step draws 4 different training incidents, and some are much harder than ot
 - The trial pod's CPU request was written as a number, and the KEDA ScaledJob rejected it. It must be a string.
 - The trainer's task list was too big for `kubectl apply`'s saved annotation, so the kit now uses server-side apply.
 - The rules judge spent its whole 100-token budget on thinking and returned no answer. The kit now allows 2,000 tokens and reads only the text blocks.
-- An earlier run showed that the pods had no Bedrock permission for the rules judge. The kit now grants it.
+- The pods had no Bedrock permission for the rules judge. The kit now grants it.
 - Search results contain log lines with the word "error" in them, which were counted as failed tool calls. A call now counts as failed only when the tool itself returned an error.
 
 ## Repository layout
